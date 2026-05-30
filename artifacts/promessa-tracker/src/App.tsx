@@ -8,6 +8,7 @@ import Home from "./pages/home";
 import PoliticianProfile from "./pages/politician-profile";
 import PromiseDetail from "./pages/promise-detail";
 import Compare from "./pages/compare";
+import MyPoliticians from "./pages/my-politicians";
 
 const queryClient = new QueryClient();
 
@@ -18,6 +19,7 @@ function Router() {
       <Route path="/politicos/:id" component={PoliticianProfile} />
       <Route path="/politicos/:id/promessas/:promiseId" component={PromiseDetail} />
       <Route path="/comparar" component={Compare} /> 
+      <Route path="/meus-politicos" component={MyPoliticians} />
       <Route component={NotFound} />
     </Switch>
   );

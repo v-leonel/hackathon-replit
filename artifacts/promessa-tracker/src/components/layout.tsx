@@ -12,6 +12,7 @@ export const Layout: FC<LayoutProps> = ({ children }) => {
 
   const navItems = [
     { href: "/", label: "Início", active: location === "/" },
+    { href: "/meus-politicos", label: "Meus Políticos", active: location.startsWith("/meus-politicos") },
     { href: "/comparar", label: "Comparar Políticos", active: location.startsWith("/comparar") },
   ];
 

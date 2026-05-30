@@ -1,9 +1,14 @@
 import { Link } from "wouter";
 import { Layout } from "@/components/layout";
 import { Button } from "@/components/ui/button";
-import { ArrowRight, BarChart3, Scale, ShieldCheck } from "lucide-react";
+import { Skeleton } from "@/components/ui/skeleton";
+import { ArrowRight, BarChart3, Scale, ShieldCheck, Users } from "lucide-react";
+import { useListPoliticians } from "@workspace/api-client-react";
+import { PoliticianCard } from "@/components/PoliticianCard";
 
 export default function Home() {
+  const { data: politicians, isLoading } = useListPoliticians();
+
   return (
     <Layout>
       <section className="w-full border-b border-border bg-card">
@@ -68,6 +73,40 @@ export default function Home() {
             </p>
           </div>
         </div>
+      </section>
+
+      {/* Politicians List */}
+      <section className="container max-w-screen-xl mx-auto pb-16 md:pb-24 px-4">
+        <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-3 mb-8">
+          <div>
+            <h2 className="text-2xl md:text-3xl font-bold tracking-tight text-foreground">Políticos monitorados</h2>
+            <p className="text-muted-foreground mt-1">
+              Siga os representantes que você quer acompanhar de perto.
+            </p>
+          </div>
+          <Button variant="outline" asChild>
+            <Link href="/meus-politicos">
+              <Users className="mr-2 h-4 w-4" />
+              Meus políticos
+            </Link>
+          </Button>
+        </div>
+
+        {isLoading ? (
+          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            {Array.from({ length: 3 }).map((_, i) => (
+              <Skeleton key={i} className="h-56 w-full rounded-lg" />
+            ))}
+          </div>
+        ) : !politicians || politicians.length === 0 ? (
+          <p className="text-muted-foreground text-center py-12">Nenhum político disponível no momento.</p>
+        ) : (
+          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            {politicians.map((p) => (
+              <PoliticianCard key={p.id} politician={p} />
+            ))}
+          </div>
+        )}
       </section>
     </Layout>
   );

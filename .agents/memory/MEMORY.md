@@ -1,2 +1,3 @@
 - [Gemini own-key](gemini-own-key.md) — AI uses user's own GEMINI_API_KEY (gemini-2.5-flash), not OpenAI.
 - [Seed vs live DB divergence](seed-live-db-divergence.md) — scripts/seed.ts on disk ≠ live DB politicians; query DB for real ids.
+- [Follow politicians](follow-feature.md) — "follow" persists in localStorage (no auth); store is module cache + useSyncExternalStore so components/tabs stay synced.

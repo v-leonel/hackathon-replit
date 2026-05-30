@@ -9,6 +9,7 @@ import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Progress } from "@/components/ui/progress";
+import { FollowButton } from "@/components/FollowButton";
 import { useGetPolitician, getGetPoliticianQueryKey, useGetPoliticianStats, getGetPoliticianStatsQueryKey, useListPoliticianPromises, getListPoliticianPromisesQueryKey, useListPoliticianProjects, getListPoliticianProjectsQueryKey, useChatWithPolitician, useParsePromise } from "@workspace/api-client-react";
 import { ArrowLeft, MessageSquare, Bot, Send, BrainCircuit, Calendar, CheckCircle2, CircleDashed, AlertTriangle, AlertCircle, Building2, FileText, HardHat, Lightbulb, FolderKanban } from "lucide-react";
 import { BarChart, Bar, XAxis, YAxis, Tooltip as RechartsTooltip, ResponsiveContainer, RadarChart, PolarGrid, PolarAngleAxis, PolarRadiusAxis, Radar } from "recharts";
@@ -157,7 +158,10 @@ export default function PoliticianProfile() {
           />
           <div className="flex-1 text-center md:text-left space-y-4">
             <div>
-              <h1 className="text-3xl md:text-5xl font-bold tracking-tight">{politician.name}</h1>
+              <div className="flex flex-col md:flex-row md:items-start md:justify-between gap-3">
+                <h1 className="text-3xl md:text-5xl font-bold tracking-tight">{politician.name}</h1>
+                <FollowButton politicianId={id} className="self-center md:self-start shrink-0" />
+              </div>
               <div className="flex flex-wrap items-center justify-center md:justify-start gap-2 mt-2 text-muted-foreground">
                 <Badge variant="secondary" className="text-sm font-medium">{politician.role}</Badge>
                 <span className="flex items-center gap-1"><Building2 className="w-4 h-4" /> {politician.party} - {politician.state}</span>
