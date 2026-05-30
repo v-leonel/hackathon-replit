@@ -184,7 +184,68 @@
 }
 
 .dark {
-  /* Uses same dark variables as root */
+  --button-outline: rgba(226, 232, 240, .18);
+  --badge-outline: rgba(226, 232, 240, .16);
+
+  --opaque-button-border-intensity: 8;
+
+  --elevate-1: rgba(226, 232, 240, .05);
+  --elevate-2: rgba(226, 232, 240, .1);
+
+  /* Dark institutional civic portal theme */
+  --background: 222 47% 8%;
+  --foreground: 210 30% 94%;
+
+  --border: 217 24% 22%;
+  --card: 222 44% 11%;
+  --card-foreground: 210 30% 94%;
+  --card-border: 217 24% 22%;
+
+  --popover: 222 44% 11%;
+  --popover-foreground: 210 30% 94%;
+  --popover-border: 217 24% 22%;
+
+  --primary: 213 90% 62%;
+  --primary-foreground: 222 47% 8%;
+
+  --secondary: 217 28% 17%;
+  --secondary-foreground: 210 30% 92%;
+
+  --muted: 217 26% 15%;
+  --muted-foreground: 215 18% 65%;
+
+  --accent: 216 40% 20%;
+  --accent-foreground: 213 90% 78%;
+
+  --destructive: 0 70% 55%;
+  --destructive-foreground: 0 0% 100%;
+
+  --input: 217 24% 22%;
+  --ring: 213 90% 62%;
+
+  --chart-1: 213 90% 62%;
+  --chart-2: 199 89% 58%;
+  --chart-3: 262 70% 70%;
+  --chart-4: 38 92% 60%;
+  --chart-5: 340 75% 65%;
+
+  --sidebar: 222 44% 11%;
+  --sidebar-foreground: 210 30% 92%;
+  --sidebar-border: 217 24% 22%;
+  --sidebar-primary: 213 90% 62%;
+  --sidebar-primary-foreground: 222 47% 8%;
+  --sidebar-accent: 216 36% 20%;
+  --sidebar-accent-foreground: 213 90% 80%;
+  --sidebar-ring: 213 90% 62%;
+
+  --shadow-2xs: 0px 1px 2px 0px rgba(0,0,0,0.25);
+  --shadow-xs: 0px 1px 2px 0px rgba(0,0,0,0.3);
+  --shadow-sm: 0px 1px 2px 0px rgba(0,0,0,0.35);
+  --shadow: 0px 1px 3px 0px rgba(0,0,0,0.4);
+  --shadow-md: 0px 4px 12px -3px rgba(0,0,0,0.5);
+  --shadow-lg: 0px 10px 24px -6px rgba(0,0,0,0.55);
+  --shadow-xl: 0px 18px 36px -8px rgba(0,0,0,0.6);
+  --shadow-2xl: 0px 28px 56px -16px rgba(0,0,0,0.7);
 }
 
 @layer base {
