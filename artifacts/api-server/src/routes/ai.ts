@@ -9,7 +9,7 @@ import {
   ChatWithPoliticianBody,
   ChatWithPoliticianResponse,
 } from "@workspace/api-zod";
-import { getOpenAI, AI_MODEL } from "../lib/openai";
+import { getGemini, AI_MODEL } from "../lib/gemini";
 import { computeStats } from "../lib/stats";
 
 const router: IRouter = Router();
@@ -31,7 +31,7 @@ const STATUS_LABELS: Record<string, string> = {
 function noKey(res: import("express").Response): void {
   res.status(503).json({
     message:
-      "Recurso de IA indisponível: a chave da OpenAI (OPENAI_API_KEY) não está configurada.",
+      "Recurso de IA indisponível: a chave da API do Gemini (GEMINI_API_KEY) não está configurada.",
   });
 }
 
@@ -57,26 +57,23 @@ router.post("/ai/parse-promise", async (req, res): Promise<void> => {
     return;
   }
 
-  const ai = getOpenAI();
+  const ai = getGemini();
   if (!ai) {
     noKey(res);
     return;
   }
 
-  const completion = await ai.chat.completions.create({
+  const response = await ai.models.generateContent({
     model: AI_MODEL,
-    response_format: { type: "json_object" },
-    messages: [
-      {
-        role: "system",
-        content:
-          "Você é um analista de promessas eleitorais. Extraia dados estruturados de uma promessa em português. Responda APENAS com um objeto JSON com as chaves: action (string, a ação principal de forma concisa), category (uma de: educacao, saude, seguranca, mobilidade, habitacao), deadline (ano como número inteiro ou null), quantity (número inteiro ou null), unit (string ou null). Escolha a categoria mais adequada mesmo que não seja explícita.",
-      },
-      { role: "user", content: parsed.data.text },
-    ],
+    contents: parsed.data.text,
+    config: {
+      systemInstruction:
+        "Você é um analista de promessas eleitorais. Extraia dados estruturados de uma promessa em português. Responda APENAS com um objeto JSON com as chaves: action (string, a ação principal de forma concisa), category (uma de: educacao, saude, seguranca, mobilidade, habitacao), deadline (ano como número inteiro ou null), quantity (número inteiro ou null), unit (string ou null). Escolha a categoria mais adequada mesmo que não seja explícita.",
+      responseMimeType: "application/json",
+    },
   });
 
-  const content = completion.choices[0]?.message?.content ?? "";
+  const content = response.text ?? "";
   const json = extractJson(content) as Record<string, unknown> | null;
 
   if (!json) {
@@ -121,7 +118,7 @@ router.post("/ai/evaluate", async (req, res): Promise<void> => {
     return;
   }
 
-  const ai = getOpenAI();
+  const ai = getGemini();
   if (!ai) {
     noKey(res);
     return;
@@ -134,23 +131,17 @@ router.post("/ai/evaluate", async (req, res): Promise<void> => {
           .join("\n\n")
       : "Nenhuma evidência fornecida.";
 
-  const completion = await ai.chat.completions.create({
+  const response = await ai.models.generateContent({
     model: AI_MODEL,
-    response_format: { type: "json_object" },
-    messages: [
-      {
-        role: "system",
-        content:
-          "Você é um avaliador imparcial de cumprimento de promessas eleitorais. Com base na promessa e nas evidências, classifique o cumprimento. Responda APENAS com JSON contendo: status (uma de: concluida, em_andamento, sem_evidencias), confidence (inteiro de 0 a 100), justification (texto em português explicando a classificação). Se não houver evidências suficientes, use sem_evidencias.",
-      },
-      {
-        role: "user",
-        content: `Promessa: ${parsed.data.promiseText}\n\n${evidenceText}`,
-      },
-    ],
+    contents: `Promessa: ${parsed.data.promiseText}\n\n${evidenceText}`,
+    config: {
+      systemInstruction:
+        "Você é um avaliador imparcial de cumprimento de promessas eleitorais. Com base na promessa e nas evidências, classifique o cumprimento. Responda APENAS com JSON contendo: status (uma de: concluida, em_andamento, sem_evidencias), confidence (inteiro de 0 a 100), justification (texto em português explicando a classificação). Se não houver evidências suficientes, use sem_evidencias.",
+      responseMimeType: "application/json",
+    },
   });
 
-  const content = completion.choices[0]?.message?.content ?? "";
+  const content = response.text ?? "";
   const json = extractJson(content) as Record<string, unknown> | null;
 
   if (!json) {
@@ -185,7 +176,7 @@ router.post("/ai/chat", async (req, res): Promise<void> => {
     return;
   }
 
-  const ai = getOpenAI();
+  const ai = getGemini();
   if (!ai) {
     noKey(res);
     return;
@@ -230,25 +221,23 @@ Lista de promessas:
 ${promisesText}`;
 
   const history = (parsed.data.history ?? []).map((m) => ({
-    role: m.role,
-    content: m.content,
+    role: m.role === "assistant" ? "model" : "user",
+    parts: [{ text: m.content }],
   }));
 
-  const completion = await ai.chat.completions.create({
+  const response = await ai.models.generateContent({
     model: AI_MODEL,
-    messages: [
-      {
-        role: "system",
-        content: `Você é o assistente de transparência da PromessaTracker. Responda em português, de forma clara e imparcial, usando EXCLUSIVAMENTE os dados fornecidos abaixo sobre ${politician.name}. Se a informação não estiver nos dados, diga que não há informação disponível. Não invente fatos.\n\n${context}`,
-      },
+    contents: [
       ...history,
-      { role: "user", content: parsed.data.message },
+      { role: "user", parts: [{ text: parsed.data.message }] },
     ],
+    config: {
+      systemInstruction: `Você é o assistente de transparência da PromessaTracker. Responda em português, de forma clara e imparcial, usando EXCLUSIVAMENTE os dados fornecidos abaixo sobre ${politician.name}. Se a informação não estiver nos dados, diga que não há informação disponível. Não invente fatos.\n\n${context}`,
+    },
   });
 
   const reply =
-    completion.choices[0]?.message?.content ??
-    "Desculpe, não consegui gerar uma resposta.";
+    response.text ?? "Desculpe, não consegui gerar uma resposta.";
 
   res.json(ChatWithPoliticianResponse.parse({ reply }));
 });
