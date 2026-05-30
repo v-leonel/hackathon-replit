@@ -10,6 +10,14 @@ servers:
 tags:
   - name: health
     description: Health operations
+  - name: politicians
+    description: Politician operations
+  - name: promises
+    description: Promise operations
+  - name: compare
+    description: Comparison operations
+  - name: ai
+    description: AI-powered operations
 paths:
   /healthz:
     get:
@@ -24,6 +32,197 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/HealthStatus"
+  /politicians:
+    get:
+      operationId: listPoliticians
+      tags: [politicians]
+      summary: List politicians
+      description: Returns all politicians, optionally filtered by search query
+      parameters:
+        - name: search
+          in: query
+          required: false
+          schema:
+            type: string
+          description: Filter politicians by name, party or role
+      responses:
+        "200":
+          description: List of politicians
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Politician"
+  /politicians/{id}:
+    get:
+      operationId: getPolitician
+      tags: [politicians]
+      summary: Get politician
+      description: Returns a single politician by id
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Politician detail
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Politician"
+        "404":
+          description: Not found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+  /politicians/{id}/promises:
+    get:
+      operationId: listPoliticianPromises
+      tags: [politicians, promises]
+      summary: List a politician's promises
+      description: Returns all promises for a politician
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: List of promises
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/ElectoralPromise"
+  /politicians/{id}/stats:
+    get:
+      operationId: getPoliticianStats
+      tags: [politicians]
+      summary: Get politician stats
+      description: Returns aggregated indicators and reliability index for a politician
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Politician stats
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/PoliticianStats"
+  /promises/{id}:
+    get:
+      operationId: getPromise
+      tags: [promises]
+      summary: Get promise detail
+      description: Returns a promise with evidence, timeline and AI justification
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Promise detail
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/PromiseDetail"
+        "404":
+          description: Not found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+  /compare:
+    get:
+      operationId: comparePoliticians
+      tags: [compare]
+      summary: Compare politicians
+      description: Returns stats for multiple politicians for side-by-side comparison
+      parameters:
+        - name: ids
+          in: query
+          required: true
+          schema:
+            type: string
+          description: Comma-separated list of politician ids
+      responses:
+        "200":
+          description: Comparison data
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/PoliticianComparison"
+  /ai/parse-promise:
+    post:
+      operationId: parsePromise
+      tags: [ai]
+      summary: Parse a promise with AI
+      description: Extracts structured data (action, category, deadline, quantity) from promise text
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ParsePromiseRequest"
+      responses:
+        "200":
+          description: Parsed promise
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ParsedPromise"
+  /ai/evaluate:
+    post:
+      operationId: evaluatePromise
+      tags: [ai]
+      summary: Evaluate promise fulfillment with AI
+      description: Receives a promise and evidence, returns status, confidence and justification
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/EvaluateRequest"
+      responses:
+        "200":
+          description: Evaluation result
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/EvaluateResponse"
+  /ai/chat:
+    post:
+      operationId: chatWithPolitician
+      tags: [ai]
+      summary: Chat about a politician
+      description: AI answers questions using only the data of the given politician
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ChatRequest"
+      responses:
+        "200":
+          description: Chat reply
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ChatResponse"
 components:
   schemas:
     HealthStatus:
@@ -33,4 +232,309 @@ components:
           type: string
       required:
         - status
-
+    Error:
+      type: object
+      properties:
+        message:
+          type: string
+      required:
+        - message
+    Category:
+      type: string
+      enum:
+        - educacao
+        - saude
+        - seguranca
+        - mobilidade
+        - habitacao
+    PromiseStatus:
+      type: string
+      enum:
+        - concluida
+        - em_andamento
+        - sem_evidencias
+    Politician:
+      type: object
+      properties:
+        id:
+          type: string
+        name:
+          type: string
+        role:
+          type: string
+        party:
+          type: string
+        state:
+          type: string
+        mandateStart:
+          type: integer
+        mandateEnd:
+          type: integer
+        photoUrl:
+          type: string
+        bio:
+          type: string
+      required:
+        - id
+        - name
+        - role
+        - party
+        - state
+        - mandateStart
+        - mandateEnd
+        - photoUrl
+        - bio
+    ElectoralPromise:
+      type: object
+      properties:
+        id:
+          type: string
+        politicianId:
+          type: string
+        text:
+          type: string
+        action:
+          type: string
+        category:
+          $ref: "#/components/schemas/Category"
+        status:
+          $ref: "#/components/schemas/PromiseStatus"
+        deadline:
+          type: integer
+        confidence:
+          type: integer
+        quantity:
+          type: integer
+          nullable: true
+        unit:
+          type: string
+          nullable: true
+      required:
+        - id
+        - politicianId
+        - text
+        - action
+        - category
+        - status
+        - deadline
+        - confidence
+    Evidence:
+      type: object
+      properties:
+        id:
+          type: string
+        promiseId:
+          type: string
+        title:
+          type: string
+        sourceUrl:
+          type: string
+        date:
+          type: string
+        description:
+          type: string
+      required:
+        - id
+        - promiseId
+        - title
+        - sourceUrl
+        - date
+        - description
+    TimelineEvent:
+      type: object
+      properties:
+        id:
+          type: string
+        promiseId:
+          type: string
+        year:
+          type: integer
+        month:
+          type: integer
+          nullable: true
+        description:
+          type: string
+        eventType:
+          type: string
+      required:
+        - id
+        - promiseId
+        - year
+        - description
+        - eventType
+    PromiseDetail:
+      allOf:
+        - $ref: "#/components/schemas/ElectoralPromise"
+        - type: object
+          properties:
+            politicianName:
+              type: string
+            justification:
+              type: string
+            evidence:
+              type: array
+              items:
+                $ref: "#/components/schemas/Evidence"
+            timeline:
+              type: array
+              items:
+                $ref: "#/components/schemas/TimelineEvent"
+          required:
+            - politicianName
+            - justification
+            - evidence
+            - timeline
+    CategoryBreakdown:
+      type: object
+      properties:
+        category:
+          $ref: "#/components/schemas/Category"
+        total:
+          type: integer
+        completed:
+          type: integer
+        inProgress:
+          type: integer
+        noEvidence:
+          type: integer
+        score:
+          type: integer
+      required:
+        - category
+        - total
+        - completed
+        - inProgress
+        - noEvidence
+        - score
+    PoliticianStats:
+      type: object
+      properties:
+        politicianId:
+          type: string
+        total:
+          type: integer
+        completed:
+          type: integer
+        inProgress:
+          type: integer
+        noEvidence:
+          type: integer
+        reliabilityIndex:
+          type: integer
+        byCategory:
+          type: array
+          items:
+            $ref: "#/components/schemas/CategoryBreakdown"
+      required:
+        - politicianId
+        - total
+        - completed
+        - inProgress
+        - noEvidence
+        - reliabilityIndex
+        - byCategory
+    PoliticianComparison:
+      type: object
+      properties:
+        politician:
+          $ref: "#/components/schemas/Politician"
+        stats:
+          $ref: "#/components/schemas/PoliticianStats"
+      required:
+        - politician
+        - stats
+    ParsePromiseRequest:
+      type: object
+      properties:
+        text:
+          type: string
+      required:
+        - text
+    ParsedPromise:
+      type: object
+      properties:
+        action:
+          type: string
+        category:
+          $ref: "#/components/schemas/Category"
+        deadline:
+          type: integer
+          nullable: true
+        quantity:
+          type: integer
+          nullable: true
+        unit:
+          type: string
+          nullable: true
+      required:
+        - action
+        - category
+    EvidenceInput:
+      type: object
+      properties:
+        title:
+          type: string
+        description:
+          type: string
+      required:
+        - title
+        - description
+    EvaluateRequest:
+      type: object
+      properties:
+        promiseText:
+          type: string
+        evidence:
+          type: array
+          items:
+            $ref: "#/components/schemas/EvidenceInput"
+      required:
+        - promiseText
+        - evidence
+    EvaluateResponse:
+      type: object
+      properties:
+        status:
+          $ref: "#/components/schemas/PromiseStatus"
+        confidence:
+          type: integer
+        justification:
+          type: string
+      required:
+        - status
+        - confidence
+        - justification
+    ChatMessage:
+      type: object
+      properties:
+        role:
+          type: string
+          enum:
+            - user
+            - assistant
+        content:
+          type: string
+      required:
+        - role
+        - content
+    ChatRequest:
+      type: object
+      properties:
+        politicianId:
+          type: string
+        message:
+          type: string
+        history:
+          type: array
+          items:
+            $ref: "#/components/schemas/ChatMessage"
+      required:
+        - politicianId
+        - message
+    ChatResponse:
+      type: object
+      properties:
+        reply:
+          type: string
+      required:
+        - reply

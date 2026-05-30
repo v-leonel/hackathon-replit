@@ -1,0 +1,258 @@
+Quero construir uma aplicação web para hackathon chamada PromessaTracker.
+
+Contexto
+
+O objetivo da plataforma é aumentar a transparência democrática após as eleições.
+
+Hoje candidatos fazem inúmeras promessas durante a campanha, mas os cidadãos têm dificuldade em acompanhar se essas promessas estão sendo cumpridas.
+
+O PromessaTracker transforma promessas eleitorais em metas monitoráveis e apresenta de forma simples o progresso de execução.
+
+A mensagem central do produto é:
+
+"A democracia não termina na urna."
+
+Objetivo do MVP
+
+Criar uma plataforma web funcional para demonstração em hackathon.
+
+Não preciso de integração real com órgãos públicos neste momento.
+
+O foco é construir um protótipo extremamente convincente, visualmente atraente e com funcionalidades alimentadas por IA.
+
+Os dados podem ser mockados para fins de demonstração.
+
+Usuário Principal
+
+Cidadãos que desejam acompanhar o desempenho de políticos após a eleição.
+
+Fluxo Principal
+Home
+
+Tela inicial moderna com:
+
+Título:
+
+PromessaTracker
+
+Subtítulo:
+
+"Acompanhe o cumprimento das promessas eleitorais."
+
+Campo de busca:
+
+"Pesquisar político"
+
+Botão:
+
+"Ver Promessas"
+
+Perfil do Político
+
+Ao selecionar um político, mostrar:
+
+Foto
+Nome
+Cargo
+Partido
+Mandato
+Dashboard Geral
+
+Exibir indicadores:
+
+Total de promessas
+Promessas concluídas
+Promessas em andamento
+Promessas sem evidências
+Índice de confiabilidade
+
+Utilizar gráficos e visualização moderna.
+
+Lista de Promessas
+
+Cada promessa deve aparecer em um card.
+
+Exemplo:
+
+Promessa:
+"Construir 20 escolas até 2028"
+
+Categoria:
+Educação
+
+Status:
+🟡 Em andamento
+
+Prazo:
+2028
+
+Confiança:
+82%
+
+Detalhes da Promessa
+
+Ao abrir uma promessa mostrar:
+
+Descrição
+Status
+Justificativa gerada por IA
+Evidências encontradas
+Timeline
+
+Exemplo:
+
+2025
+Promessa anunciada
+
+2026
+Licitação publicada
+
+2027
+Obra iniciada
+
+2028
+Conclusão prevista
+
+Funcionalidade de IA
+
+Ao cadastrar uma promessa, a IA deve:
+
+Extrair:
+
+ação
+categoria
+prazo
+meta quantitativa
+
+Exemplo:
+
+Texto:
+
+"Construirei 20 escolas até 2028"
+
+Retornar:
+
+ação: construir escolas
+quantidade: 20
+categoria: educação
+prazo: 2028
+Avaliador de Cumprimento
+
+A IA deve receber:
+
+Promessa
+
+Lista de evidências
+
+E retornar:
+
+status
+nível de confiança
+justificativa
+
+Status possíveis:
+
+Concluída
+Em andamento
+Sem evidências
+Chat IA
+
+Na página do político, adicionar um chat.
+
+Exemplos de perguntas:
+
+"Ele cumpriu as promessas de educação?"
+
+"Quais promessas estão atrasadas?"
+
+"Qual área tem mais progresso?"
+
+A IA responde utilizando apenas os dados daquele político.
+
+Índice de Confiabilidade
+
+Criar um score de 0 a 100.
+
+Baseado em:
+
+promessas concluídas
+promessas em andamento
+promessas sem evidências
+
+Exibir visualmente em destaque.
+
+Dados
+
+Utilizar dados mockados para o MVP.
+
+Criar pelo menos:
+
+3 políticos
+10 promessas por político
+diferentes categorias
+
+Exemplos:
+
+Educação
+
+Saúde
+
+Segurança
+
+Mobilidade
+
+Habitação
+
+Design
+
+Quero um design que pareça um produto real pronto para lançamento.
+
+Referências:
+
+Stripe
+Linear
+Notion
+Vercel
+
+Características:
+
+Dark mode elegante
+Dashboard moderno
+Cards interativos
+Gráficos bonitos
+Animações suaves
+Responsivo
+Stack
+
+Frontend:
+
+Next.js
+TypeScript
+TailwindCSS
+shadcn/ui
+
+Backend:
+
+Next.js API Routes ou Server Actions
+
+IA:
+
+OpenAI API
+
+Banco:
+
+Supabase
+Importante
+
+Prioridade máxima para:
+
+Experiência visual
+Storytelling da demo
+Clareza dos indicadores
+Funcionalidades de IA visíveis para a banca
+
+Não criar funcionalidades complexas desnecessárias.
+
+Construir primeiro um MVP extremamente polido que funcione perfeitamente em uma apresentação de hackathon.
+
+Antes de gerar código, crie um plano completo de arquitetura, componentes, páginas, fluxo de dados e etapas de implementação.
