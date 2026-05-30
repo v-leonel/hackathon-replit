@@ -76,7 +76,7 @@ export default function PromiseDetail() {
         </Link>
 
         {/* Hero Section */}
-        <div className="bg-card border border-border p-8 rounded-lg shadow-sm">
+        <div className="bg-card border border-border/70 p-8 rounded-xl">
           <div className="space-y-6">
             <div className="flex flex-wrap items-center gap-3">
               <Badge variant="outline" className="bg-primary/10 text-primary border-primary/20 text-sm px-3 py-1">

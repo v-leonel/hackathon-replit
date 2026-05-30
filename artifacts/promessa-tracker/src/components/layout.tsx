@@ -18,7 +18,7 @@ export const Layout: FC<LayoutProps> = ({ children }) => {
 
   return (
     <div className="min-h-[100dvh] flex flex-col bg-background">
-      <header className="sticky top-0 z-40 w-full border-b border-border bg-card">
+      <header className="sticky top-0 z-40 w-full border-b border-border/60 bg-background/85 backdrop-blur supports-[backdrop-filter]:bg-background/70">
         <div className="container flex h-16 max-w-screen-2xl items-center justify-between px-4 md:px-8 mx-auto">
           <div className="flex items-center gap-8">
             <Link href="/" className="flex items-center gap-2.5 transition-opacity hover:opacity-80">
@@ -69,7 +69,7 @@ export const Layout: FC<LayoutProps> = ({ children }) => {
         {children}
       </main>
 
-      <footer className="border-t border-border bg-card mt-auto">
+      <footer className="border-t border-border/60 bg-background mt-auto">
         <div className="container flex flex-col md:flex-row items-center justify-between gap-4 py-6 md:h-16 md:py-0 px-4 md:px-8 mx-auto text-sm text-muted-foreground">
           <p>
             A democracia não termina na urna. <span className="font-semibold text-foreground">PromessaTracker</span>

@@ -60,7 +60,7 @@ export default function Compare() {
         
         {/* Sidebar Selector */}
         <Card className="w-full md:w-80 h-fit bg-card border-border shrink-0">
-          <CardHeader className="border-b bg-muted/20 space-y-4">
+          <CardHeader className="border-b border-border/60 space-y-4">
             <div>
               <CardTitle>Selecionar Políticos</CardTitle>
               <CardDescription>Escolha 2 ou mais para comparar</CardDescription>
@@ -141,7 +141,7 @@ export default function Compare() {
                       </div>
                     </CardHeader>
                     <CardContent className="space-y-6">
-                      <div className="text-center p-4 bg-muted/50 rounded-lg border border-border">
+                      <div className="text-center p-4 bg-muted/30 rounded-xl border border-border/60">
                         <div className="text-sm text-muted-foreground mb-1 uppercase tracking-wider font-semibold">Índice Confiabilidade</div>
                         <div className={`text-5xl font-extrabold ${c.stats.reliabilityIndex > 70 ? 'text-green-600' : c.stats.reliabilityIndex > 40 ? 'text-amber-600' : 'text-red-600'}`}>
                           {c.stats.reliabilityIndex}<span className="text-2xl text-muted-foreground">%</span>

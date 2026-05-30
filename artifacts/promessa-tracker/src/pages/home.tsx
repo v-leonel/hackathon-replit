@@ -15,10 +15,10 @@ export default function Home() {
 
   return (
     <Layout>
-      <section className="w-full border-b border-border bg-card">
-        <div className="container max-w-screen-xl mx-auto flex flex-col items-center text-center py-20 md:py-28 px-4">
-          <div className="max-w-3xl space-y-6 animate-slide-up">
-            <div className="inline-flex items-center rounded-md border border-border bg-muted px-3 py-1 text-sm font-medium text-muted-foreground">
+      <section className="w-full">
+        <div className="container max-w-screen-xl mx-auto flex flex-col items-center text-center py-24 md:py-36 px-4">
+          <div className="max-w-3xl space-y-7 animate-slide-up">
+            <div className="inline-flex items-center rounded-full border border-border/70 bg-muted/40 px-3.5 py-1.5 text-sm font-medium text-muted-foreground">
               <ShieldCheck className="mr-2 h-4 w-4 text-primary" />
               Portal de Transparência Cidadã
             </div>
@@ -49,7 +49,7 @@ export default function Home() {
       {/* Feature Highlights */}
       <section className="container max-w-5xl mx-auto py-16 md:py-24 px-4">
         <div className="grid md:grid-cols-3 gap-6">
-          <div className="flex flex-col items-start text-left space-y-3 rounded-lg border border-border bg-card p-6 shadow-sm animate-slide-up stagger-1">
+          <div className="flex flex-col items-start text-left space-y-3 rounded-xl border border-border/70 bg-card p-7 transition-colors hover:border-border animate-slide-up stagger-1">
             <div className="h-11 w-11 rounded-md bg-primary/10 flex items-center justify-center text-primary">
               <BarChart3 className="h-6 w-6" />
             </div>
@@ -58,7 +58,7 @@ export default function Home() {
               Métrica calculada com base no histórico de cumprimento de promessas de cada político.
             </p>
           </div>
-          <div className="flex flex-col items-start text-left space-y-3 rounded-lg border border-border bg-card p-6 shadow-sm animate-slide-up stagger-2">
+          <div className="flex flex-col items-start text-left space-y-3 rounded-xl border border-border/70 bg-card p-7 transition-colors hover:border-border animate-slide-up stagger-2">
             <div className="h-11 w-11 rounded-md bg-primary/10 flex items-center justify-center text-primary">
               <Scale className="h-6 w-6" />
             </div>
@@ -67,7 +67,7 @@ export default function Home() {
               Compare diferentes candidatos lado a lado e veja quem realmente entrega o que promete.
             </p>
           </div>
-          <div className="flex flex-col items-start text-left space-y-3 rounded-lg border border-border bg-card p-6 shadow-sm animate-slide-up stagger-3">
+          <div className="flex flex-col items-start text-left space-y-3 rounded-xl border border-border/70 bg-card p-7 transition-colors hover:border-border animate-slide-up stagger-3">
             <div className="h-11 w-11 rounded-md bg-primary/10 flex items-center justify-center text-primary">
               <ShieldCheck className="h-6 w-6" />
             </div>

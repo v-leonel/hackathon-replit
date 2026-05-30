@@ -41,7 +41,7 @@ export function PoliticianFilters({
       className={
         vertical
           ? "flex flex-col gap-3"
-          : "flex flex-col gap-3 rounded-lg border border-border bg-muted/30 p-4 sm:flex-row sm:flex-wrap sm:items-center"
+          : "flex flex-col gap-3 rounded-xl border border-border/60 bg-muted/25 p-4 sm:flex-row sm:flex-wrap sm:items-center"
       }
     >
       <div className={vertical ? "relative" : "relative flex-1 min-w-[200px]"}>

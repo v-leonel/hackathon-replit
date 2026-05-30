@@ -10,7 +10,7 @@ interface PoliticianCardProps {
 
 export function PoliticianCard({ politician }: PoliticianCardProps) {
   return (
-    <div className="flex flex-col rounded-lg border border-border bg-card p-5 shadow-sm transition-shadow hover:shadow-md">
+    <div className="flex flex-col rounded-xl border border-border/70 bg-card p-6 transition-colors hover:border-primary/40">
       <div className="flex items-start gap-4">
         <img
           src={politician.photoUrl || "/favicon.svg"}

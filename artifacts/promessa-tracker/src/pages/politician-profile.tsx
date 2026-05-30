@@ -150,7 +150,7 @@ export default function PoliticianProfile() {
         </Link>
 
         {/* Header */}
-        <div className="flex flex-col md:flex-row items-center md:items-start gap-6 bg-card border border-border p-6 rounded-lg shadow-sm">
+        <div className="flex flex-col md:flex-row items-center md:items-start gap-6 bg-card border border-border/70 p-7 rounded-xl">
           <img 
             src={politician.photoUrl || "/favicon.svg"} 
             alt={politician.name}
@@ -174,7 +174,7 @@ export default function PoliticianProfile() {
             </p>
           </div>
           
-          <div className="w-full md:w-64 bg-muted/50 rounded-lg p-4 flex flex-col items-center justify-center border border-border">
+          <div className="w-full md:w-64 bg-muted/30 rounded-xl p-5 flex flex-col items-center justify-center border border-border/60">
             <span className="text-sm font-medium text-muted-foreground mb-2">Índice de Confiabilidade</span>
             <div className="relative w-32 h-32 flex items-center justify-center">
               <svg className="w-full h-full transform -rotate-90" viewBox="0 0 100 100">
@@ -236,7 +236,7 @@ export default function PoliticianProfile() {
               </TabsList>
               
               <TabsContent value="promises" className="space-y-6 pt-6">
-                <div className="flex flex-col sm:flex-row gap-4 bg-muted/30 p-4 rounded-lg">
+                <div className="flex flex-col sm:flex-row gap-4 bg-muted/25 border border-border/60 p-4 rounded-xl">
                   <select 
                     className="flex h-10 w-full items-center justify-between rounded-md border border-input bg-background px-3 py-2 text-sm ring-offset-background placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50"
                     value={categoryFilter}
@@ -388,8 +388,8 @@ export default function PoliticianProfile() {
           </div>
 
           <div className="space-y-6">
-            <Card className="bg-card shadow-lg border-primary/20 flex flex-col h-[500px]">
-              <CardHeader className="border-b bg-muted/20 pb-4">
+            <Card className="bg-card border-border/70 flex flex-col h-[500px]">
+              <CardHeader className="border-b border-border/60 pb-4">
                 <CardTitle className="flex items-center gap-2 text-lg">
                   <Bot className="w-5 h-5 text-primary" />
                   Fale com a IA
@@ -425,7 +425,7 @@ export default function PoliticianProfile() {
                   </div>
                 )}
               </CardContent>
-              <div className="p-4 border-t bg-muted/10">
+              <div className="p-4 border-t border-border/60">
                 <form onSubmit={handleSendChat} className="flex gap-2">
                   <Input 
                     placeholder="Digite sua pergunta..." 
