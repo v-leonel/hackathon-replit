@@ -10,31 +10,39 @@ interface LayoutProps {
 export const Layout: FC<LayoutProps> = ({ children }) => {
   const [location] = useLocation();
 
+  const navItems = [
+    { href: "/", label: "Início", active: location === "/" },
+    { href: "/comparar", label: "Comparar Políticos", active: location.startsWith("/comparar") },
+  ];
+
   return (
-    <div className="min-h-[100dvh] flex flex-col bg-noise bg-background dark">
-      <header className="sticky top-0 z-40 w-full border-b border-border/40 bg-background/80 backdrop-blur-md">
+    <div className="min-h-[100dvh] flex flex-col bg-background">
+      <header className="sticky top-0 z-40 w-full border-b border-border bg-card">
         <div className="container flex h-16 max-w-screen-2xl items-center justify-between px-4 md:px-8 mx-auto">
-          <div className="flex items-center gap-6">
-            <Link href="/" className="flex items-center gap-2 transition-opacity hover:opacity-80">
-              <Activity className="h-6 w-6 text-primary" />
-              <span className="font-bold tracking-tight text-lg hidden sm:inline-block">
+          <div className="flex items-center gap-8">
+            <Link href="/" className="flex items-center gap-2.5 transition-opacity hover:opacity-80">
+              <span className="flex h-9 w-9 items-center justify-center rounded-md bg-primary text-primary-foreground">
+                <Activity className="h-5 w-5" />
+              </span>
+              <span className="font-bold tracking-tight text-lg hidden sm:inline-block text-foreground">
                 PromessaTracker
               </span>
             </Link>
-            
-            <nav className="hidden md:flex items-center gap-6 text-sm font-medium">
-              <Link 
-                href="/" 
-                className={`transition-colors hover:text-foreground/80 ${location === "/" ? "text-foreground" : "text-foreground/60"}`}
-              >
-                Início
-              </Link>
-              <Link 
-                href="/comparar" 
-                className={`transition-colors hover:text-foreground/80 ${location.startsWith("/comparar") ? "text-foreground" : "text-foreground/60"}`}
-              >
-                Comparar Políticos
-              </Link>
+
+            <nav className="hidden md:flex items-center gap-1 text-sm font-medium">
+              {navItems.map((item) => (
+                <Link
+                  key={item.href}
+                  href={item.href}
+                  className={`rounded-md px-3 py-2 transition-colors ${
+                    item.active
+                      ? "bg-accent text-accent-foreground"
+                      : "text-muted-foreground hover:text-foreground hover:bg-muted"
+                  }`}
+                >
+                  {item.label}
+                </Link>
+              ))}
             </nav>
           </div>
 
@@ -44,10 +52,10 @@ export const Layout: FC<LayoutProps> = ({ children }) => {
               <input
                 type="search"
                 placeholder="Pesquisar..."
-                className="h-9 w-64 rounded-md border border-input bg-muted/50 pl-9 pr-4 py-2 text-sm shadow-sm transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring"
+                className="h-9 w-64 rounded-md border border-input bg-background pl-9 pr-4 py-2 text-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
               />
             </div>
-            
+
             <Button variant="ghost" size="icon" className="md:hidden">
               <Menu className="h-5 w-5" />
               <span className="sr-only">Toggle Menu</span>
@@ -55,13 +63,13 @@ export const Layout: FC<LayoutProps> = ({ children }) => {
           </div>
         </div>
       </header>
-      
+
       <main className="flex-1 flex flex-col">
         {children}
       </main>
 
-      <footer className="border-t border-border/40 py-6 md:py-0">
-        <div className="container flex flex-col md:flex-row items-center justify-between gap-4 md:h-16 px-4 md:px-8 mx-auto text-sm text-muted-foreground">
+      <footer className="border-t border-border bg-card mt-auto">
+        <div className="container flex flex-col md:flex-row items-center justify-between gap-4 py-6 md:h-16 md:py-0 px-4 md:px-8 mx-auto text-sm text-muted-foreground">
           <p>
             A democracia não termina na urna. <span className="font-semibold text-foreground">PromessaTracker</span>
           </p>

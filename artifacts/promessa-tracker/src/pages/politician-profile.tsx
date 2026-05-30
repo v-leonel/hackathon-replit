@@ -15,9 +15,9 @@ import { BarChart, Bar, XAxis, YAxis, Tooltip as RechartsTooltip, ResponsiveCont
 import { ChatMessage, ChatMessageRole, Category, PromiseStatus, ParsedPromise } from "@workspace/api-client-react";
 
 const STATUS_MAP: Record<string, { label: string, color: string, icon: any }> = {
-  concluida: { label: "Concluída", color: "bg-green-500/10 text-green-500 border-green-500/20", icon: CheckCircle2 },
-  em_andamento: { label: "Em andamento", color: "bg-amber-500/10 text-amber-500 border-amber-500/20", icon: CircleDashed },
-  sem_evidencias: { label: "Sem evidências", color: "bg-red-500/10 text-red-500 border-red-500/20", icon: AlertTriangle },
+  concluida: { label: "Concluída", color: "bg-green-50 text-green-700 border-green-200", icon: CheckCircle2 },
+  em_andamento: { label: "Em andamento", color: "bg-amber-50 text-amber-700 border-amber-200", icon: CircleDashed },
+  sem_evidencias: { label: "Sem evidências", color: "bg-red-50 text-red-700 border-red-200", icon: AlertTriangle },
 };
 
 const CATEGORY_MAP: Record<string, string> = {
@@ -126,11 +126,11 @@ export default function PoliticianProfile() {
         </Link>
 
         {/* Header */}
-        <div className="flex flex-col md:flex-row items-center md:items-start gap-6 bg-card border border-border p-6 rounded-2xl shadow-sm">
+        <div className="flex flex-col md:flex-row items-center md:items-start gap-6 bg-card border border-border p-6 rounded-lg shadow-sm">
           <img 
             src={politician.photoUrl || "/favicon.svg"} 
             alt={politician.name}
-            className="w-32 h-32 md:w-48 md:h-48 rounded-full object-cover border-4 border-background shadow-lg"
+            className="w-32 h-32 md:w-48 md:h-48 rounded-full object-cover border-4 border-card shadow-md"
           />
           <div className="flex-1 text-center md:text-left space-y-4">
             <div>
@@ -147,16 +147,16 @@ export default function PoliticianProfile() {
             </p>
           </div>
           
-          <div className="w-full md:w-64 bg-background/50 rounded-xl p-4 flex flex-col items-center justify-center border border-border">
+          <div className="w-full md:w-64 bg-muted/50 rounded-lg p-4 flex flex-col items-center justify-center border border-border">
             <span className="text-sm font-medium text-muted-foreground mb-2">Índice de Confiabilidade</span>
             <div className="relative w-32 h-32 flex items-center justify-center">
               <svg className="w-full h-full transform -rotate-90" viewBox="0 0 100 100">
-                <circle cx="50" cy="50" r="45" fill="none" stroke="currentColor" strokeWidth="10" className="text-muted/20" />
+                <circle cx="50" cy="50" r="45" fill="none" stroke="currentColor" strokeWidth="10" className="text-muted" />
                 <circle 
                   cx="50" cy="50" r="45" fill="none" stroke="currentColor" strokeWidth="10" 
                   strokeDasharray={`${2 * Math.PI * 45}`} 
                   strokeDashoffset={`${2 * Math.PI * 45 * (1 - stats.reliabilityIndex / 100)}`}
-                  className={stats.reliabilityIndex > 70 ? "text-green-500" : stats.reliabilityIndex > 40 ? "text-amber-500" : "text-red-500"}
+                  className={stats.reliabilityIndex > 70 ? "text-green-600" : stats.reliabilityIndex > 40 ? "text-amber-600" : "text-red-600"}
                   strokeLinecap="round"
                 />
               </svg>
@@ -173,21 +173,21 @@ export default function PoliticianProfile() {
               <CardTitle className="text-4xl">{stats.total}</CardTitle>
             </CardHeader>
           </Card>
-          <Card className="bg-card border-green-500/20">
+          <Card className="bg-card border-green-200">
             <CardHeader className="pb-2">
-              <CardDescription className="text-green-500">Concluídas</CardDescription>
+              <CardDescription className="text-green-700 font-medium">Concluídas</CardDescription>
               <CardTitle className="text-4xl">{stats.completed}</CardTitle>
             </CardHeader>
           </Card>
-          <Card className="bg-card border-amber-500/20">
+          <Card className="bg-card border-amber-200">
             <CardHeader className="pb-2">
-              <CardDescription className="text-amber-500">Em andamento</CardDescription>
+              <CardDescription className="text-amber-700 font-medium">Em andamento</CardDescription>
               <CardTitle className="text-4xl">{stats.inProgress}</CardTitle>
             </CardHeader>
           </Card>
-          <Card className="bg-card border-red-500/20">
+          <Card className="bg-card border-red-200">
             <CardHeader className="pb-2">
-              <CardDescription className="text-red-500">Sem evidências</CardDescription>
+              <CardDescription className="text-red-700 font-medium">Sem evidências</CardDescription>
               <CardTitle className="text-4xl">{stats.noEvidence}</CardTitle>
             </CardHeader>
           </Card>

@@ -10,9 +10,9 @@ import { useState } from "react";
 import { EvaluateResponse } from "@workspace/api-client-react";
 
 const STATUS_MAP: Record<string, { label: string, color: string, icon: any }> = {
-  concluida: { label: "Concluída", color: "bg-green-500/10 text-green-500 border-green-500/20", icon: CheckCircle2 },
-  em_andamento: { label: "Em andamento", color: "bg-amber-500/10 text-amber-500 border-amber-500/20", icon: CircleDashed },
-  sem_evidencias: { label: "Sem evidências", color: "bg-red-500/10 text-red-500 border-red-500/20", icon: AlertTriangle },
+  concluida: { label: "Concluída", color: "bg-green-50 text-green-700 border-green-200", icon: CheckCircle2 },
+  em_andamento: { label: "Em andamento", color: "bg-amber-50 text-amber-700 border-amber-200", icon: CircleDashed },
+  sem_evidencias: { label: "Sem evidências", color: "bg-red-50 text-red-700 border-red-200", icon: AlertTriangle },
 };
 
 const CATEGORY_MAP: Record<string, string> = {
@@ -76,10 +76,8 @@ export default function PromiseDetail() {
         </Link>
 
         {/* Hero Section */}
-        <div className="bg-card border border-border p-8 rounded-2xl shadow-sm relative overflow-hidden">
-          <div className="absolute top-0 right-0 w-64 h-64 bg-primary/5 rounded-full blur-3xl -mr-32 -mt-32 pointer-events-none" />
-          
-          <div className="relative z-10 space-y-6">
+        <div className="bg-card border border-border p-8 rounded-lg shadow-sm">
+          <div className="space-y-6">
             <div className="flex flex-wrap items-center gap-3">
               <Badge variant="outline" className="bg-primary/10 text-primary border-primary/20 text-sm px-3 py-1">
                 {CATEGORY_MAP[promise.category]}

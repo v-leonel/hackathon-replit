@@ -109,11 +109,11 @@ export default function Compare() {
               {/* Top Cards */}
               <div className="grid grid-cols-1 lg:grid-cols-2 xl:grid-cols-3 gap-6">
                 {comparison.sort((a,b) => b.stats.reliabilityIndex - a.stats.reliabilityIndex).map((c, i) => (
-                  <Card key={c.politician.id} className={`bg-card relative overflow-hidden ${i === 0 ? 'border-primary/50 shadow-[0_0_20px_rgba(16,185,129,0.1)]' : ''}`}>
+                  <Card key={c.politician.id} className={`bg-card relative overflow-hidden ${i === 0 ? 'border-primary ring-1 ring-primary/30' : ''}`}>
                     {i === 0 && <div className="absolute top-0 right-0 bg-primary text-primary-foreground text-xs font-bold px-3 py-1 rounded-bl-lg">1º LUGAR</div>}
                     <CardHeader className="pb-4">
                       <div className="flex items-center gap-4">
-                        <img src={c.politician.photoUrl} alt="" className="w-16 h-16 rounded-full border-2 border-background shadow-md" />
+                        <img src={c.politician.photoUrl} alt="" className="w-16 h-16 rounded-full border-2 border-card shadow-md" />
                         <div>
                           <CardTitle className="text-xl">{c.politician.name}</CardTitle>
                           <CardDescription className="flex items-center gap-1 mt-1">
@@ -123,23 +123,23 @@ export default function Compare() {
                       </div>
                     </CardHeader>
                     <CardContent className="space-y-6">
-                      <div className="text-center p-4 bg-muted/20 rounded-xl border border-border/50">
+                      <div className="text-center p-4 bg-muted/50 rounded-lg border border-border">
                         <div className="text-sm text-muted-foreground mb-1 uppercase tracking-wider font-semibold">Índice Confiabilidade</div>
-                        <div className={`text-5xl font-extrabold ${c.stats.reliabilityIndex > 70 ? 'text-green-500' : c.stats.reliabilityIndex > 40 ? 'text-amber-500' : 'text-red-500'}`}>
+                        <div className={`text-5xl font-extrabold ${c.stats.reliabilityIndex > 70 ? 'text-green-600' : c.stats.reliabilityIndex > 40 ? 'text-amber-600' : 'text-red-600'}`}>
                           {c.stats.reliabilityIndex}<span className="text-2xl text-muted-foreground">%</span>
                         </div>
                       </div>
 
                       <div className="grid grid-cols-3 gap-2 text-center text-sm">
-                        <div className="bg-green-500/10 p-2 rounded text-green-500 border border-green-500/20">
+                        <div className="bg-green-50 p-2 rounded text-green-700 border border-green-200">
                           <div className="font-bold text-lg">{c.stats.completed}</div>
                           <div className="text-[10px] uppercase">Concluídas</div>
                         </div>
-                        <div className="bg-amber-500/10 p-2 rounded text-amber-500 border border-amber-500/20">
+                        <div className="bg-amber-50 p-2 rounded text-amber-700 border border-amber-200">
                           <div className="font-bold text-lg">{c.stats.inProgress}</div>
                           <div className="text-[10px] uppercase">Andamento</div>
                         </div>
-                        <div className="bg-red-500/10 p-2 rounded text-red-500 border border-red-500/20">
+                        <div className="bg-red-50 p-2 rounded text-red-700 border border-red-200">
                           <div className="font-bold text-lg">{c.stats.noEvidence}</div>
                           <div className="text-[10px] uppercase">Sem Evid.</div>
                         </div>

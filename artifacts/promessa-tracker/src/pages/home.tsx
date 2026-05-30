@@ -6,65 +6,69 @@ import { ArrowRight, BarChart3, Scale, ShieldCheck } from "lucide-react";
 export default function Home() {
   return (
     <Layout>
-      <div className="flex-1 flex flex-col items-center justify-center py-20 px-4">
-        <div className="max-w-4xl text-center space-y-8 animate-slide-up">
-          <div className="inline-flex items-center rounded-full border border-primary/20 bg-primary/10 px-3 py-1 text-sm font-medium text-primary">
-            <ShieldCheck className="mr-2 h-4 w-4" />
-            Transparência Cidadã
-          </div>
-          
-          <h1 className="text-5xl md:text-7xl font-extrabold tracking-tighter leading-tight">
-            A democracia não termina <br className="hidden md:block"/>
-            <span className="civic-gradient">na urna.</span>
-          </h1>
-          
-          <p className="text-xl text-muted-foreground max-w-2xl mx-auto leading-relaxed">
-            Monitore e cobre as promessas de campanha dos seus representantes. 
-            Dados reais, evidências concretas e análise impulsionada por inteligência artificial para uma política mais transparente.
-          </p>
-          
-          <div className="flex flex-col sm:flex-row items-center justify-center gap-4 pt-4">
-            <Button size="lg" className="w-full sm:w-auto text-base h-12 px-8 rounded-full">
-              Ver Promessas
-              <ArrowRight className="ml-2 h-4 w-4" />
-            </Button>
-            <Button size="lg" variant="outline" className="w-full sm:w-auto text-base h-12 px-8 rounded-full border-border bg-background/50 hover:bg-muted" asChild>
-              <Link href="/comparar">Comparar Políticos</Link>
-            </Button>
+      <section className="w-full border-b border-border bg-card">
+        <div className="container max-w-screen-xl mx-auto flex flex-col items-center text-center py-20 md:py-28 px-4">
+          <div className="max-w-3xl space-y-6 animate-slide-up">
+            <div className="inline-flex items-center rounded-md border border-border bg-muted px-3 py-1 text-sm font-medium text-muted-foreground">
+              <ShieldCheck className="mr-2 h-4 w-4 text-primary" />
+              Portal de Transparência Cidadã
+            </div>
+
+            <h1 className="text-4xl md:text-6xl font-bold tracking-tight leading-tight text-foreground">
+              A democracia não termina <br className="hidden md:block"/>
+              <span className="text-primary">na urna.</span>
+            </h1>
+
+            <p className="text-lg md:text-xl text-muted-foreground max-w-2xl mx-auto leading-relaxed">
+              Monitore e cobre as promessas de campanha dos seus representantes.
+              Dados reais, evidências concretas e análise impulsionada por inteligência artificial para uma política mais transparente.
+            </p>
+
+            <div className="flex flex-col sm:flex-row items-center justify-center gap-3 pt-2">
+              <Button size="lg" className="w-full sm:w-auto text-base h-12 px-8">
+                Ver Promessas
+                <ArrowRight className="ml-2 h-4 w-4" />
+              </Button>
+              <Button size="lg" variant="outline" className="w-full sm:w-auto text-base h-12 px-8" asChild>
+                <Link href="/comparar">Comparar Políticos</Link>
+              </Button>
+            </div>
           </div>
         </div>
+      </section>
 
-        {/* Feature Highlights */}
-        <div className="grid md:grid-cols-3 gap-8 max-w-5xl mt-32 px-4">
-          <div className="flex flex-col items-center text-center space-y-3 animate-slide-up stagger-1">
-            <div className="h-12 w-12 rounded-xl bg-primary/20 flex items-center justify-center text-primary">
+      {/* Feature Highlights */}
+      <section className="container max-w-5xl mx-auto py-16 md:py-24 px-4">
+        <div className="grid md:grid-cols-3 gap-6">
+          <div className="flex flex-col items-start text-left space-y-3 rounded-lg border border-border bg-card p-6 shadow-sm animate-slide-up stagger-1">
+            <div className="h-11 w-11 rounded-md bg-primary/10 flex items-center justify-center text-primary">
               <BarChart3 className="h-6 w-6" />
             </div>
-            <h3 className="text-lg font-semibold">Índice de Confiabilidade</h3>
-            <p className="text-sm text-muted-foreground">
+            <h3 className="text-lg font-semibold text-foreground">Índice de Confiabilidade</h3>
+            <p className="text-sm text-muted-foreground leading-relaxed">
               Métrica calculada com base no histórico de cumprimento de promessas de cada político.
             </p>
           </div>
-          <div className="flex flex-col items-center text-center space-y-3 animate-slide-up stagger-2">
-            <div className="h-12 w-12 rounded-xl bg-blue-500/20 flex items-center justify-center text-blue-500">
+          <div className="flex flex-col items-start text-left space-y-3 rounded-lg border border-border bg-card p-6 shadow-sm animate-slide-up stagger-2">
+            <div className="h-11 w-11 rounded-md bg-primary/10 flex items-center justify-center text-primary">
               <Scale className="h-6 w-6" />
             </div>
-            <h3 className="text-lg font-semibold">Comparação Direta</h3>
-            <p className="text-sm text-muted-foreground">
+            <h3 className="text-lg font-semibold text-foreground">Comparação Direta</h3>
+            <p className="text-sm text-muted-foreground leading-relaxed">
               Compare diferentes candidatos lado a lado e veja quem realmente entrega o que promete.
             </p>
           </div>
-          <div className="flex flex-col items-center text-center space-y-3 animate-slide-up stagger-3">
-            <div className="h-12 w-12 rounded-xl bg-purple-500/20 flex items-center justify-center text-purple-500">
+          <div className="flex flex-col items-start text-left space-y-3 rounded-lg border border-border bg-card p-6 shadow-sm animate-slide-up stagger-3">
+            <div className="h-11 w-11 rounded-md bg-primary/10 flex items-center justify-center text-primary">
               <ShieldCheck className="h-6 w-6" />
             </div>
-            <h3 className="text-lg font-semibold">Análise por IA</h3>
-            <p className="text-sm text-muted-foreground">
+            <h3 className="text-lg font-semibold text-foreground">Análise por IA</h3>
+            <p className="text-sm text-muted-foreground leading-relaxed">
               Nossa inteligência artificial analisa textos de promessas e busca evidências automaticamente.
             </p>
           </div>
         </div>
-      </div>
+      </section>
     </Layout>
   );
 }
