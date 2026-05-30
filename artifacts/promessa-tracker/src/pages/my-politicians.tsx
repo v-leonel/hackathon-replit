@@ -3,15 +3,23 @@ import { Layout } from "@/components/layout";
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
 import { ArrowRight, HeartOff } from "lucide-react";
+import { useMemo } from "react";
 import { useListPoliticians } from "@workspace/api-client-react";
 import { PoliticianCard } from "@/components/PoliticianCard";
+import { PoliticianFilters } from "@/components/PoliticianFilters";
+import { usePoliticianFilters } from "@/hooks/use-politician-filters";
 import { useFollowedPoliticians } from "@/hooks/use-followed-politicians";
 
 export default function MyPoliticians() {
   const { data: politicians, isLoading } = useListPoliticians();
   const { followedIds } = useFollowedPoliticians();
 
-  const followed = (politicians ?? []).filter((p) => followedIds.includes(p.id));
+  const followed = useMemo(
+    () => (politicians ?? []).filter((p) => followedIds.includes(p.id)),
+    [politicians, followedIds],
+  );
+  const { filters, setFilters, filtered, options, hasActiveFilters, clear } =
+    usePoliticianFilters(followed);
 
   return (
     <Layout>
@@ -46,10 +54,25 @@ export default function MyPoliticians() {
             </Button>
           </div>
         ) : (
-          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            {followed.map((p) => (
-              <PoliticianCard key={p.id} politician={p} />
-            ))}
+          <div className="space-y-6">
+            <PoliticianFilters
+              filters={filters}
+              setFilters={setFilters}
+              options={options}
+              hasActiveFilters={hasActiveFilters}
+              clear={clear}
+            />
+            {filtered.length === 0 ? (
+              <p className="text-muted-foreground text-center py-12">
+                Nenhum político encontrado com os filtros selecionados.
+              </p>
+            ) : (
+              <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+                {filtered.map((p) => (
+                  <PoliticianCard key={p.id} politician={p} />
+                ))}
+              </div>
+            )}
           </div>
         )}
       </div>

@@ -5,9 +5,13 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { ArrowRight, BarChart3, Scale, ShieldCheck, Users } from "lucide-react";
 import { useListPoliticians } from "@workspace/api-client-react";
 import { PoliticianCard } from "@/components/PoliticianCard";
+import { PoliticianFilters } from "@/components/PoliticianFilters";
+import { usePoliticianFilters } from "@/hooks/use-politician-filters";
 
 export default function Home() {
   const { data: politicians, isLoading } = useListPoliticians();
+  const { filters, setFilters, filtered, options, hasActiveFilters, clear } =
+    usePoliticianFilters(politicians);
 
   return (
     <Layout>
@@ -101,10 +105,25 @@ export default function Home() {
         ) : !politicians || politicians.length === 0 ? (
           <p className="text-muted-foreground text-center py-12">Nenhum político disponível no momento.</p>
         ) : (
-          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            {politicians.map((p) => (
-              <PoliticianCard key={p.id} politician={p} />
-            ))}
+          <div className="space-y-6">
+            <PoliticianFilters
+              filters={filters}
+              setFilters={setFilters}
+              options={options}
+              hasActiveFilters={hasActiveFilters}
+              clear={clear}
+            />
+            {filtered.length === 0 ? (
+              <p className="text-muted-foreground text-center py-12">
+                Nenhum político encontrado com os filtros selecionados.
+              </p>
+            ) : (
+              <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+                {filtered.map((p) => (
+                  <PoliticianCard key={p.id} politician={p} />
+                ))}
+              </div>
+            )}
           </div>
         )}
       </section>
