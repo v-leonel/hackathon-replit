@@ -84,6 +84,27 @@ export const ListPoliticianPromisesResponse = zod.array(ListPoliticianPromisesRe
 
 
 /**
+ * Returns all projects (bills, public works, initiatives) for a politician
+ * @summary List a politician's projects
+ */
+export const ListPoliticianProjectsParams = zod.object({
+  "id": zod.coerce.string()
+})
+
+export const ListPoliticianProjectsResponseItem = zod.object({
+  "id": zod.string(),
+  "politicianId": zod.string(),
+  "title": zod.string(),
+  "description": zod.string(),
+  "category": zod.enum(['educacao', 'saude', 'seguranca', 'mobilidade', 'habitacao']),
+  "type": zod.enum(['lei', 'obra', 'iniciativa']),
+  "status": zod.enum(['proposto', 'em_andamento', 'concluido']),
+  "year": zod.number()
+})
+export const ListPoliticianProjectsResponse = zod.array(ListPoliticianProjectsResponseItem)
+
+
+/**
  * Returns aggregated indicators and reliability index for a politician
  * @summary Get politician stats
  */

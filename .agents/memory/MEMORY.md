@@ -1,1 +1,2 @@
-- [Gemini own-key setup](gemini-own-key.md) — PromessaTracker uses the user's own Gemini key via @google/genai directly, NOT the Replit AI integration proxy (phone-verification blocked it).
+- [Gemini own-key](gemini-own-key.md) — AI uses user's own GEMINI_API_KEY (gemini-2.5-flash), not OpenAI.
+- [Seed vs live DB divergence](seed-live-db-divergence.md) — scripts/seed.ts on disk ≠ live DB politicians; query DB for real ids.

@@ -33,6 +33,35 @@ export const PromiseStatus = {
   sem_evidencias: 'sem_evidencias',
 } as const;
 
+export type ProjectType = typeof ProjectType[keyof typeof ProjectType];
+
+
+export const ProjectType = {
+  lei: 'lei',
+  obra: 'obra',
+  iniciativa: 'iniciativa',
+} as const;
+
+export type ProjectStatus = typeof ProjectStatus[keyof typeof ProjectStatus];
+
+
+export const ProjectStatus = {
+  proposto: 'proposto',
+  em_andamento: 'em_andamento',
+  concluido: 'concluido',
+} as const;
+
+export interface Project {
+  id: string;
+  politicianId: string;
+  title: string;
+  description: string;
+  category: Category;
+  type: ProjectType;
+  status: ProjectStatus;
+  year: number;
+}
+
 export interface Politician {
   id: string;
   name: string;

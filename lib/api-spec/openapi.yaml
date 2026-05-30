@@ -100,6 +100,27 @@ paths:
                 type: array
                 items:
                   $ref: "#/components/schemas/ElectoralPromise"
+  /politicians/{id}/projects:
+    get:
+      operationId: listPoliticianProjects
+      tags: [politicians, projects]
+      summary: List a politician's projects
+      description: Returns all projects (bills, public works, initiatives) for a politician
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: List of projects
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Project"
   /politicians/{id}/stats:
     get:
       operationId: getPoliticianStats
@@ -253,6 +274,46 @@ components:
         - concluida
         - em_andamento
         - sem_evidencias
+    ProjectType:
+      type: string
+      enum:
+        - lei
+        - obra
+        - iniciativa
+    ProjectStatus:
+      type: string
+      enum:
+        - proposto
+        - em_andamento
+        - concluido
+    Project:
+      type: object
+      properties:
+        id:
+          type: string
+        politicianId:
+          type: string
+        title:
+          type: string
+        description:
+          type: string
+        category:
+          $ref: "#/components/schemas/Category"
+        type:
+          $ref: "#/components/schemas/ProjectType"
+        status:
+          $ref: "#/components/schemas/ProjectStatus"
+        year:
+          type: integer
+      required:
+        - id
+        - politicianId
+        - title
+        - description
+        - category
+        - type
+        - status
+        - year
     Politician:
       type: object
       properties:

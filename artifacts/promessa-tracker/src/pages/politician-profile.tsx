@@ -9,8 +9,8 @@ import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Progress } from "@/components/ui/progress";
-import { useGetPolitician, getGetPoliticianQueryKey, useGetPoliticianStats, getGetPoliticianStatsQueryKey, useListPoliticianPromises, getListPoliticianPromisesQueryKey, useChatWithPolitician, useParsePromise } from "@workspace/api-client-react";
-import { ArrowLeft, MessageSquare, Bot, Send, BrainCircuit, Calendar, CheckCircle2, CircleDashed, AlertTriangle, AlertCircle, Building2 } from "lucide-react";
+import { useGetPolitician, getGetPoliticianQueryKey, useGetPoliticianStats, getGetPoliticianStatsQueryKey, useListPoliticianPromises, getListPoliticianPromisesQueryKey, useListPoliticianProjects, getListPoliticianProjectsQueryKey, useChatWithPolitician, useParsePromise } from "@workspace/api-client-react";
+import { ArrowLeft, MessageSquare, Bot, Send, BrainCircuit, Calendar, CheckCircle2, CircleDashed, AlertTriangle, AlertCircle, Building2, FileText, HardHat, Lightbulb, FolderKanban } from "lucide-react";
 import { BarChart, Bar, XAxis, YAxis, Tooltip as RechartsTooltip, ResponsiveContainer, RadarChart, PolarGrid, PolarAngleAxis, PolarRadiusAxis, Radar } from "recharts";
 import { ChatMessage, ChatMessageRole, Category, PromiseStatus, ParsedPromise } from "@workspace/api-client-react";
 
@@ -28,6 +28,20 @@ const CATEGORY_MAP: Record<string, string> = {
   habitacao: "Habitação",
 };
 
+const PROJECT_TYPE_MAP: Record<string, { label: string, icon: any }> = {
+  lei: { label: "Projeto de Lei", icon: FileText },
+  obra: { label: "Obra Pública", icon: HardHat },
+  iniciativa: { label: "Iniciativa", icon: Lightbulb },
+};
+
+const PROJECT_STATUS_MAP: Record<string, { label: string, color: string, icon: any }> = {
+  concluido: { label: "Concluído", color: "bg-green-50 text-green-700 border-green-200", icon: CheckCircle2 },
+  em_andamento: { label: "Em andamento", color: "bg-amber-50 text-amber-700 border-amber-200", icon: CircleDashed },
+  proposto: { label: "Proposto", color: "bg-blue-50 text-blue-700 border-blue-200", icon: AlertCircle },
+};
+
+const CATEGORY_ORDER = ["educacao", "saude", "seguranca", "mobilidade", "habitacao"];
+
 export default function PoliticianProfile() {
   const params = useParams();
   const id = params.id as string;
@@ -35,6 +49,15 @@ export default function PoliticianProfile() {
   const { data: politician, isLoading: loadingPol } = useGetPolitician(id, { query: { enabled: !!id, queryKey: getGetPoliticianQueryKey(id) } });
   const { data: stats, isLoading: loadingStats } = useGetPoliticianStats(id, { query: { enabled: !!id, queryKey: getGetPoliticianStatsQueryKey(id) } });
   const { data: promises, isLoading: loadingPromises } = useListPoliticianPromises(id, { query: { enabled: !!id, queryKey: getListPoliticianPromisesQueryKey(id) } });
+  const { data: projects, isLoading: loadingProjects } = useListPoliticianProjects(id, { query: { enabled: !!id, queryKey: getListPoliticianProjectsQueryKey(id) } });
+
+  const projectsByCategory = useMemo(() => {
+    const grouped: Record<string, typeof projects> = {};
+    (projects ?? []).forEach(p => {
+      (grouped[p.category] ??= []).push(p);
+    });
+    return grouped;
+  }, [projects]);
 
   const [categoryFilter, setCategoryFilter] = useState<string>("all");
   const [statusFilter, setStatusFilter] = useState<string>("all");
@@ -200,6 +223,9 @@ export default function PoliticianProfile() {
                 <TabsTrigger value="promises" className="rounded-none border-b-2 border-transparent data-[state=active]:border-primary data-[state=active]:bg-transparent py-3 px-6">
                   Promessas Registradas
                 </TabsTrigger>
+                <TabsTrigger value="projects" className="rounded-none border-b-2 border-transparent data-[state=active]:border-primary data-[state=active]:bg-transparent py-3 px-6">
+                  Projetos
+                </TabsTrigger>
                 <TabsTrigger value="analytics" className="rounded-none border-b-2 border-transparent data-[state=active]:border-primary data-[state=active]:bg-transparent py-3 px-6">
                   Desempenho por Área
                 </TabsTrigger>
@@ -275,6 +301,62 @@ export default function PoliticianProfile() {
                     })
                   )}
                 </div>
+              </TabsContent>
+
+              <TabsContent value="projects" className="space-y-8 pt-6">
+                {loadingProjects ? (
+                  <div className="grid gap-4 sm:grid-cols-2">
+                    <Skeleton className="h-40 rounded-lg" />
+                    <Skeleton className="h-40 rounded-lg" />
+                    <Skeleton className="h-40 rounded-lg" />
+                    <Skeleton className="h-40 rounded-lg" />
+                  </div>
+                ) : !projects || projects.length === 0 ? (
+                  <div className="text-center py-12 border rounded-lg bg-card border-dashed">
+                    <FolderKanban className="w-10 h-10 mx-auto mb-3 text-muted-foreground/50" />
+                    <p className="text-muted-foreground">Nenhum projeto cadastrado para este político.</p>
+                  </div>
+                ) : (
+                  CATEGORY_ORDER.filter(cat => projectsByCategory[cat]?.length).map(cat => (
+                    <div key={cat} className="space-y-4">
+                      <div className="flex items-center gap-3">
+                        <h3 className="text-xl font-semibold tracking-tight">{CATEGORY_MAP[cat]}</h3>
+                        <Badge variant="secondary" className="rounded-full">{projectsByCategory[cat]!.length}</Badge>
+                      </div>
+                      <div className="grid gap-4 sm:grid-cols-2">
+                        {projectsByCategory[cat]!.map(project => {
+                          const type = PROJECT_TYPE_MAP[project.type];
+                          const status = PROJECT_STATUS_MAP[project.status];
+                          const TypeIcon = type?.icon ?? FolderKanban;
+                          const StatusIcon = status?.icon ?? CircleDashed;
+                          return (
+                            <Card key={project.id} className="bg-card flex flex-col">
+                              <CardContent className="p-5 space-y-3 flex flex-col flex-1">
+                                <div className="flex flex-wrap items-center gap-2">
+                                  <Badge variant="outline" className="bg-primary/5 text-primary border-primary/20">
+                                    <TypeIcon className="w-3 h-3 mr-1" />
+                                    {type?.label ?? project.type}
+                                  </Badge>
+                                  {status && (
+                                    <Badge variant="outline" className={status.color}>
+                                      <StatusIcon className="w-3 h-3 mr-1" />
+                                      {status.label}
+                                    </Badge>
+                                  )}
+                                </div>
+                                <h4 className="text-base font-medium leading-tight">{project.title}</h4>
+                                <p className="text-sm text-muted-foreground leading-relaxed flex-1">{project.description}</p>
+                                <div className="flex items-center gap-1 text-sm text-muted-foreground pt-1 border-t">
+                                  <Calendar className="w-4 h-4" /> {project.year}
+                                </div>
+                              </CardContent>
+                            </Card>
+                          );
+                        })}
+                      </div>
+                    </div>
+                  ))
+                )}
               </TabsContent>
               
               <TabsContent value="analytics" className="pt-6">

@@ -34,6 +34,7 @@ import type {
   Politician,
   PoliticianComparison,
   PoliticianStats,
+  Project,
   PromiseDetail
 } from './api.schemas';
 
@@ -356,6 +357,84 @@ export function useListPoliticianPromises<TData = Awaited<ReturnType<typeof list
  ):  UseQueryResult<TData, TError> & { queryKey: QueryKey } {
 
   const queryOptions = getListPoliticianPromisesQueryOptions(id,options)
+
+  const query = useQuery(queryOptions) as  UseQueryResult<TData, TError> & { queryKey: QueryKey };
+
+  return { ...query, queryKey: queryOptions.queryKey };
+}
+
+
+
+
+
+
+
+export const getListPoliticianProjectsUrl = (id: string,) => {
+
+
+
+
+  return `/api/politicians/${id}/projects`
+}
+
+/**
+ * Returns all projects (bills, public works, initiatives) for a politician
+ * @summary List a politician's projects
+ */
+export const listPoliticianProjects = async (id: string, options?: RequestInit): Promise<Project[]> => {
+
+  return customFetch<Project[]>(getListPoliticianProjectsUrl(id),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+
+
+export const getListPoliticianProjectsQueryKey = (id: string,) => {
+    return [
+    `/api/politicians/${id}/projects`
+    ] as const;
+    }
+
+
+export const getListPoliticianProjectsQueryOptions = <TData = Awaited<ReturnType<typeof listPoliticianProjects>>, TError = ErrorType<unknown>>(id: string, options?: { query?:UseQueryOptions<Awaited<ReturnType<typeof listPoliticianProjects>>, TError, TData>, request?: SecondParameter<typeof customFetch>}
+) => {
+
+const {query: queryOptions, request: requestOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getListPoliticianProjectsQueryKey(id);
+
+
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof listPoliticianProjects>>> = ({ signal }) => listPoliticianProjects(id, { signal, ...requestOptions });
+
+
+
+
+
+   return  { queryKey, queryFn, enabled: !!(id), ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof listPoliticianProjects>>, TError, TData> & { queryKey: QueryKey }
+}
+
+export type ListPoliticianProjectsQueryResult = NonNullable<Awaited<ReturnType<typeof listPoliticianProjects>>>
+export type ListPoliticianProjectsQueryError = ErrorType<unknown>
+
+
+/**
+ * @summary List a politician's projects
+ */
+
+export function useListPoliticianProjects<TData = Awaited<ReturnType<typeof listPoliticianProjects>>, TError = ErrorType<unknown>>(
+ id: string, options?: { query?:UseQueryOptions<Awaited<ReturnType<typeof listPoliticianProjects>>, TError, TData>, request?: SecondParameter<typeof customFetch>}
+
+ ):  UseQueryResult<TData, TError> & { queryKey: QueryKey } {
+
+  const queryOptions = getListPoliticianProjectsQueryOptions(id,options)
 
   const query = useQuery(queryOptions) as  UseQueryResult<TData, TError> & { queryKey: QueryKey };
 

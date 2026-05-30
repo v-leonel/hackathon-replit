@@ -1,12 +1,14 @@
 import { Router, type IRouter } from "express";
 import { eq, or, ilike } from "drizzle-orm";
-import { db, politiciansTable, promisesTable } from "@workspace/db";
+import { db, politiciansTable, promisesTable, projectsTable } from "@workspace/db";
 import {
   ListPoliticiansResponse,
   GetPoliticianParams,
   GetPoliticianResponse,
   ListPoliticianPromisesParams,
   ListPoliticianPromisesResponse,
+  ListPoliticianProjectsParams,
+  ListPoliticianProjectsResponse,
   GetPoliticianStatsParams,
   GetPoliticianStatsResponse,
 } from "@workspace/api-zod";
@@ -74,6 +76,22 @@ router.get("/politicians/:id/promises", async (req, res): Promise<void> => {
     .orderBy(promisesTable.deadline);
 
   res.json(ListPoliticianPromisesResponse.parse(rows));
+});
+
+router.get("/politicians/:id/projects", async (req, res): Promise<void> => {
+  const params = ListPoliticianProjectsParams.safeParse(req.params);
+  if (!params.success) {
+    res.status(400).json({ message: params.error.message });
+    return;
+  }
+
+  const rows = await db
+    .select()
+    .from(projectsTable)
+    .where(eq(projectsTable.politicianId, params.data.id))
+    .orderBy(projectsTable.year);
+
+  res.json(ListPoliticianProjectsResponse.parse(rows));
 });
 
 router.get("/politicians/:id/stats", async (req, res): Promise<void> => {
