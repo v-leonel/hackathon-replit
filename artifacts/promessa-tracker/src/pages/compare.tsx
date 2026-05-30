@@ -7,6 +7,8 @@ import { ScrollArea } from "@/components/ui/scroll-area";
 import { useListPoliticians, useComparePoliticians, getComparePoliticiansQueryKey } from "@workspace/api-client-react";
 import { ArrowRight, Trophy, BarChart3, AlertCircle, Building2 } from "lucide-react";
 import { BarChart, Bar, XAxis, YAxis, Tooltip as RechartsTooltip, ResponsiveContainer, CartesianGrid, Legend } from "recharts";
+import { PoliticianFilters } from "@/components/PoliticianFilters";
+import { usePoliticianFilters } from "@/hooks/use-politician-filters";
 
 const CATEGORY_MAP: Record<string, string> = {
   educacao: "Educação",
@@ -19,6 +21,8 @@ const CATEGORY_MAP: Record<string, string> = {
 export default function Compare() {
   const { data: politicians, isLoading: loadingPols } = useListPoliticians();
   const [selectedIds, setSelectedIds] = useState<string[]>([]);
+  const { filters, setFilters, filtered, options, hasActiveFilters, clear } =
+    usePoliticianFilters(politicians);
 
   const idsParam = selectedIds.join(",");
   const { data: comparison, isLoading: loadingCompare, isFetching } = useComparePoliticians(
@@ -56,17 +60,31 @@ export default function Compare() {
         
         {/* Sidebar Selector */}
         <Card className="w-full md:w-80 h-fit bg-card border-border shrink-0">
-          <CardHeader className="border-b bg-muted/20">
-            <CardTitle>Selecionar Políticos</CardTitle>
-            <CardDescription>Escolha 2 ou mais para comparar</CardDescription>
+          <CardHeader className="border-b bg-muted/20 space-y-4">
+            <div>
+              <CardTitle>Selecionar Políticos</CardTitle>
+              <CardDescription>Escolha 2 ou mais para comparar</CardDescription>
+            </div>
+            {!loadingPols && (
+              <PoliticianFilters
+                filters={filters}
+                setFilters={setFilters}
+                options={options}
+                hasActiveFilters={hasActiveFilters}
+                clear={clear}
+                orientation="vertical"
+              />
+            )}
           </CardHeader>
           <CardContent className="p-0">
             <ScrollArea className="h-[400px] md:h-[calc(100vh-300px)]">
               {loadingPols ? (
                 <div className="p-4 text-center text-muted-foreground text-sm">Carregando...</div>
+              ) : filtered.length === 0 ? (
+                <div className="p-4 text-center text-muted-foreground text-sm">Nenhum político encontrado.</div>
               ) : (
                 <div className="p-2 space-y-1">
-                  {politicians?.map(p => (
+                  {filtered.map(p => (
                     <div 
                       key={p.id} 
                       className={`flex items-center space-x-3 p-3 rounded-lg hover:bg-muted/50 cursor-pointer transition-colors ${selectedIds.includes(p.id) ? 'bg-primary/10' : ''}`}

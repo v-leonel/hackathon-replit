@@ -22,6 +22,7 @@ interface PoliticianFiltersProps {
   };
   hasActiveFilters: boolean;
   clear: () => void;
+  orientation?: "horizontal" | "vertical";
 }
 
 export function PoliticianFilters({
@@ -30,10 +31,20 @@ export function PoliticianFilters({
   options,
   hasActiveFilters,
   clear,
+  orientation = "horizontal",
 }: PoliticianFiltersProps) {
+  const vertical = orientation === "vertical";
+  const triggerClass = vertical ? "bg-background w-full" : "bg-background";
+
   return (
-    <div className="flex flex-col gap-3 rounded-lg border border-border bg-muted/30 p-4 sm:flex-row sm:flex-wrap sm:items-center">
-      <div className="relative flex-1 min-w-[200px]">
+    <div
+      className={
+        vertical
+          ? "flex flex-col gap-3"
+          : "flex flex-col gap-3 rounded-lg border border-border bg-muted/30 p-4 sm:flex-row sm:flex-wrap sm:items-center"
+      }
+    >
+      <div className={vertical ? "relative" : "relative flex-1 min-w-[200px]"}>
         <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
         <Input
           placeholder="Buscar por nome, cargo, partido..."
@@ -49,7 +60,7 @@ export function PoliticianFilters({
         value={filters.role}
         onValueChange={(v) => setFilters((f) => ({ ...f, role: v }))}
       >
-        <SelectTrigger className="bg-background sm:w-[170px]">
+        <SelectTrigger className={vertical ? triggerClass : "bg-background sm:w-[170px]"}>
           <SelectValue placeholder="Cargo" />
         </SelectTrigger>
         <SelectContent>
@@ -66,7 +77,7 @@ export function PoliticianFilters({
         value={filters.party}
         onValueChange={(v) => setFilters((f) => ({ ...f, party: v }))}
       >
-        <SelectTrigger className="bg-background sm:w-[150px]">
+        <SelectTrigger className={vertical ? triggerClass : "bg-background sm:w-[150px]"}>
           <SelectValue placeholder="Partido" />
         </SelectTrigger>
         <SelectContent>
@@ -83,7 +94,7 @@ export function PoliticianFilters({
         value={filters.state}
         onValueChange={(v) => setFilters((f) => ({ ...f, state: v }))}
       >
-        <SelectTrigger className="bg-background sm:w-[130px]">
+        <SelectTrigger className={vertical ? triggerClass : "bg-background sm:w-[130px]"}>
           <SelectValue placeholder="Estado" />
         </SelectTrigger>
         <SelectContent>
@@ -101,7 +112,11 @@ export function PoliticianFilters({
           variant="ghost"
           size="sm"
           onClick={clear}
-          className="text-muted-foreground hover:text-foreground"
+          className={
+            vertical
+              ? "w-full text-muted-foreground hover:text-foreground"
+              : "text-muted-foreground hover:text-foreground"
+          }
         >
           <X className="mr-1 h-4 w-4" />
           Limpar
