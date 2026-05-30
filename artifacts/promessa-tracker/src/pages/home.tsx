@@ -23,7 +23,7 @@ export default function Home() {
               Portal de Transparência Cidadã
             </div>
 
-            <h1 className="text-4xl md:text-6xl font-bold tracking-tight leading-tight text-foreground">
+            <h1 className="text-5xl md:text-7xl font-bold tracking-tighter leading-[1.05] text-foreground">
               A democracia não termina <br className="hidden md:block"/>
               <span className="text-primary">na urna.</span>
             </h1>
@@ -47,9 +47,9 @@ export default function Home() {
       </section>
 
       {/* Feature Highlights */}
-      <section className="container max-w-5xl mx-auto py-16 md:py-24 px-4">
-        <div className="grid md:grid-cols-3 gap-6">
-          <div className="flex flex-col items-start text-left space-y-3 rounded-xl border border-border/70 bg-card p-7 transition-colors hover:border-border animate-slide-up stagger-1">
+      <section className="container max-w-5xl mx-auto py-20 md:py-28 px-4">
+        <div className="grid md:grid-cols-3 gap-10 md:gap-14">
+          <div className="flex flex-col items-start text-left space-y-4 animate-slide-up stagger-1">
             <div className="h-11 w-11 rounded-md bg-primary/10 flex items-center justify-center text-primary">
               <BarChart3 className="h-6 w-6" />
             </div>
@@ -58,7 +58,7 @@ export default function Home() {
               Métrica calculada com base no histórico de cumprimento de promessas de cada político.
             </p>
           </div>
-          <div className="flex flex-col items-start text-left space-y-3 rounded-xl border border-border/70 bg-card p-7 transition-colors hover:border-border animate-slide-up stagger-2">
+          <div className="flex flex-col items-start text-left space-y-4 animate-slide-up stagger-2">
             <div className="h-11 w-11 rounded-md bg-primary/10 flex items-center justify-center text-primary">
               <Scale className="h-6 w-6" />
             </div>
@@ -67,7 +67,7 @@ export default function Home() {
               Compare diferentes candidatos lado a lado e veja quem realmente entrega o que promete.
             </p>
           </div>
-          <div className="flex flex-col items-start text-left space-y-3 rounded-xl border border-border/70 bg-card p-7 transition-colors hover:border-border animate-slide-up stagger-3">
+          <div className="flex flex-col items-start text-left space-y-4 animate-slide-up stagger-3">
             <div className="h-11 w-11 rounded-md bg-primary/10 flex items-center justify-center text-primary">
               <ShieldCheck className="h-6 w-6" />
             </div>
