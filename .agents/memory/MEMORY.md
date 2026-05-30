@@ -1,0 +1,1 @@
+- [Gemini own-key setup](gemini-own-key.md) — PromessaTracker uses the user's own Gemini key via @google/genai directly, NOT the Replit AI integration proxy (phone-verification blocked it).

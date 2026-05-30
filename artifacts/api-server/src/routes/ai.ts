@@ -63,17 +63,24 @@ router.post("/ai/parse-promise", async (req, res): Promise<void> => {
     return;
   }
 
-  const response = await ai.models.generateContent({
-    model: AI_MODEL,
-    contents: parsed.data.text,
-    config: {
-      systemInstruction:
-        "Você é um analista de promessas eleitorais. Extraia dados estruturados de uma promessa em português. Responda APENAS com um objeto JSON com as chaves: action (string, a ação principal de forma concisa), category (uma de: educacao, saude, seguranca, mobilidade, habitacao), deadline (ano como número inteiro ou null), quantity (número inteiro ou null), unit (string ou null). Escolha a categoria mais adequada mesmo que não seja explícita.",
-      responseMimeType: "application/json",
-    },
-  });
+  let content = "";
+  try {
+    const response = await ai.models.generateContent({
+      model: AI_MODEL,
+      contents: parsed.data.text,
+      config: {
+        systemInstruction:
+          "Você é um analista de promessas eleitorais. Extraia dados estruturados de uma promessa em português. Responda APENAS com um objeto JSON com as chaves: action (string, a ação principal de forma concisa), category (uma de: educacao, saude, seguranca, mobilidade, habitacao), deadline (ano como número inteiro ou null), quantity (número inteiro ou null), unit (string ou null). Escolha a categoria mais adequada mesmo que não seja explícita.",
+        responseMimeType: "application/json",
+      },
+    });
+    content = response.text ?? "";
+  } catch (err) {
+    req.log.error({ err }, "Gemini parse-promise failed");
+    res.status(502).json({ message: "Falha ao consultar a IA. Tente novamente." });
+    return;
+  }
 
-  const content = response.text ?? "";
   const json = extractJson(content) as Record<string, unknown> | null;
 
   if (!json) {
@@ -131,17 +138,24 @@ router.post("/ai/evaluate", async (req, res): Promise<void> => {
           .join("\n\n")
       : "Nenhuma evidência fornecida.";
 
-  const response = await ai.models.generateContent({
-    model: AI_MODEL,
-    contents: `Promessa: ${parsed.data.promiseText}\n\n${evidenceText}`,
-    config: {
-      systemInstruction:
-        "Você é um avaliador imparcial de cumprimento de promessas eleitorais. Com base na promessa e nas evidências, classifique o cumprimento. Responda APENAS com JSON contendo: status (uma de: concluida, em_andamento, sem_evidencias), confidence (inteiro de 0 a 100), justification (texto em português explicando a classificação). Se não houver evidências suficientes, use sem_evidencias.",
-      responseMimeType: "application/json",
-    },
-  });
+  let content = "";
+  try {
+    const response = await ai.models.generateContent({
+      model: AI_MODEL,
+      contents: `Promessa: ${parsed.data.promiseText}\n\n${evidenceText}`,
+      config: {
+        systemInstruction:
+          "Você é um avaliador imparcial de cumprimento de promessas eleitorais. Com base na promessa e nas evidências, classifique o cumprimento. Responda APENAS com JSON contendo: status (uma de: concluida, em_andamento, sem_evidencias), confidence (inteiro de 0 a 100), justification (texto em português explicando a classificação). Se não houver evidências suficientes, use sem_evidencias.",
+        responseMimeType: "application/json",
+      },
+    });
+    content = response.text ?? "";
+  } catch (err) {
+    req.log.error({ err }, "Gemini evaluate failed");
+    res.status(502).json({ message: "Falha ao consultar a IA. Tente novamente." });
+    return;
+  }
 
-  const content = response.text ?? "";
   const json = extractJson(content) as Record<string, unknown> | null;
 
   if (!json) {
@@ -225,19 +239,24 @@ ${promisesText}`;
     parts: [{ text: m.content }],
   }));
 
-  const response = await ai.models.generateContent({
-    model: AI_MODEL,
-    contents: [
-      ...history,
-      { role: "user", parts: [{ text: parsed.data.message }] },
-    ],
-    config: {
-      systemInstruction: `Você é o assistente de transparência da PromessaTracker. Responda em português, de forma clara e imparcial, usando EXCLUSIVAMENTE os dados fornecidos abaixo sobre ${politician.name}. Se a informação não estiver nos dados, diga que não há informação disponível. Não invente fatos.\n\n${context}`,
-    },
-  });
-
-  const reply =
-    response.text ?? "Desculpe, não consegui gerar uma resposta.";
+  let reply = "Desculpe, não consegui gerar uma resposta.";
+  try {
+    const response = await ai.models.generateContent({
+      model: AI_MODEL,
+      contents: [
+        ...history,
+        { role: "user", parts: [{ text: parsed.data.message }] },
+      ],
+      config: {
+        systemInstruction: `Você é o assistente de transparência da PromessaTracker. Responda em português, de forma clara e imparcial, usando EXCLUSIVAMENTE os dados fornecidos abaixo sobre ${politician.name}. Se a informação não estiver nos dados, diga que não há informação disponível. Não invente fatos.\n\n${context}`,
+      },
+    });
+    reply = response.text ?? reply;
+  } catch (err) {
+    req.log.error({ err }, "Gemini chat failed");
+    res.status(502).json({ message: "Falha ao consultar a IA. Tente novamente." });
+    return;
+  }
 
   res.json(ChatWithPoliticianResponse.parse({ reply }));
 });
