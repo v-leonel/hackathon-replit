@@ -9,7 +9,7 @@ import {
   ChatWithPoliticianBody,
   ChatWithPoliticianResponse,
 } from "@workspace/api-zod";
-import { getGemini, AI_MODEL } from "../lib/gemini";
+import { getGemini, AI_MODEL, classifyAiError, AI_PARSE_ERROR } from "../lib/gemini";
 import { computeStats } from "../lib/stats";
 
 const router: IRouter = Router();
@@ -77,14 +77,15 @@ router.post("/ai/parse-promise", async (req, res): Promise<void> => {
     content = response.text ?? "";
   } catch (err) {
     req.log.error({ err }, "Gemini parse-promise failed");
-    res.status(502).json({ message: "Falha ao consultar a IA. Tente novamente." });
+    const info = classifyAiError(err);
+    res.status(info.status).json({ message: info.message, code: info.code });
     return;
   }
 
   const json = extractJson(content) as Record<string, unknown> | null;
 
   if (!json) {
-    res.status(502).json({ message: "Não foi possível interpretar a resposta da IA" });
+    res.status(AI_PARSE_ERROR.status).json({ message: AI_PARSE_ERROR.message, code: AI_PARSE_ERROR.code });
     return;
   }
 
@@ -152,14 +153,15 @@ router.post("/ai/evaluate", async (req, res): Promise<void> => {
     content = response.text ?? "";
   } catch (err) {
     req.log.error({ err }, "Gemini evaluate failed");
-    res.status(502).json({ message: "Falha ao consultar a IA. Tente novamente." });
+    const info = classifyAiError(err);
+    res.status(info.status).json({ message: info.message, code: info.code });
     return;
   }
 
   const json = extractJson(content) as Record<string, unknown> | null;
 
   if (!json) {
-    res.status(502).json({ message: "Não foi possível interpretar a resposta da IA" });
+    res.status(AI_PARSE_ERROR.status).json({ message: AI_PARSE_ERROR.message, code: AI_PARSE_ERROR.code });
     return;
   }
 
@@ -254,7 +256,8 @@ ${promisesText}`;
     reply = response.text ?? reply;
   } catch (err) {
     req.log.error({ err }, "Gemini chat failed");
-    res.status(502).json({ message: "Falha ao consultar a IA. Tente novamente." });
+    const info = classifyAiError(err);
+    res.status(info.status).json({ message: info.message, code: info.code });
     return;
   }
 

@@ -11,7 +11,8 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { Progress } from "@/components/ui/progress";
 import { FollowButton } from "@/components/FollowButton";
 import { useGetPolitician, getGetPoliticianQueryKey, useGetPoliticianStats, getGetPoliticianStatsQueryKey, useListPoliticianPromises, getListPoliticianPromisesQueryKey, useListPoliticianProjects, getListPoliticianProjectsQueryKey, useChatWithPolitician, useParsePromise } from "@workspace/api-client-react";
-import { ArrowLeft, MessageSquare, Bot, Send, BrainCircuit, Calendar, CheckCircle2, CircleDashed, AlertTriangle, AlertCircle, Building2, FileText, HardHat, Lightbulb, FolderKanban } from "lucide-react";
+import { ArrowLeft, MessageSquare, Bot, Send, BrainCircuit, Calendar, CheckCircle2, CircleDashed, AlertTriangle, AlertCircle, Building2, FileText, HardHat, Lightbulb, FolderKanban, RefreshCw } from "lucide-react";
+import { getAiErrorMessage } from "@/lib/ai-error";
 import { BarChart, Bar, XAxis, YAxis, Tooltip as RechartsTooltip, ResponsiveContainer, RadarChart, PolarGrid, PolarAngleAxis, PolarRadiusAxis, Radar } from "recharts";
 import { ChatMessage, ChatMessageRole, Category, PromiseStatus, ParsedPromise } from "@workspace/api-client-react";
 
@@ -75,6 +76,8 @@ export default function PoliticianProfile() {
   // Chat state
   const [chatMessage, setChatMessage] = useState("");
   const [history, setHistory] = useState<ChatMessage[]>([]);
+  const [chatError, setChatError] = useState<string | null>(null);
+  const lastChatRequest = useRef<{ message: string; history: ChatMessage[] } | null>(null);
   const chatMutation = useChatWithPolitician();
   const scrollRef = useRef<HTMLDivElement>(null);
 
@@ -82,38 +85,58 @@ export default function PoliticianProfile() {
     if (scrollRef.current) {
       scrollRef.current.scrollTop = scrollRef.current.scrollHeight;
     }
-  }, [history, chatMutation.isPending]);
+  }, [history, chatMutation.isPending, chatError]);
+
+  const runChat = (message: string, priorHistory: ChatMessage[]) => {
+    setChatError(null);
+    lastChatRequest.current = { message, history: priorHistory };
+    chatMutation.mutate(
+      { data: { politicianId: id, message, history: priorHistory } },
+      {
+        onSuccess: (res) => {
+          setHistory([
+            ...priorHistory,
+            { role: ChatMessageRole.user, content: message },
+            { role: ChatMessageRole.assistant, content: res.reply },
+          ]);
+        },
+        onError: (err) => {
+          setChatError(getAiErrorMessage(err));
+        },
+      }
+    );
+  };
 
   const handleSendChat = (e: React.FormEvent) => {
     e.preventDefault();
     if (!chatMessage.trim() || chatMutation.isPending) return;
 
-    const userMsg: ChatMessage = { role: ChatMessageRole.user, content: chatMessage };
-    const newHistory = [...history, userMsg];
-    setHistory(newHistory);
+    const text = chatMessage.trim();
+    const priorHistory = history;
+    setHistory([...priorHistory, { role: ChatMessageRole.user, content: text }]);
     setChatMessage("");
+    runChat(text, priorHistory);
+  };
 
-    chatMutation.mutate(
-      { data: { politicianId: id, message: userMsg.content, history: history } },
-      {
-        onSuccess: (res) => {
-          setHistory([...newHistory, { role: ChatMessageRole.assistant, content: res.reply }]);
-        }
-      }
-    );
+  const handleRetryChat = () => {
+    if (chatMutation.isPending || !lastChatRequest.current) return;
+    runChat(lastChatRequest.current.message, lastChatRequest.current.history);
   };
 
   // Parse state
   const [newPromiseText, setNewPromiseText] = useState("");
   const [parsedPromise, setParsedPromise] = useState<ParsedPromise | null>(null);
+  const [parseError, setParseError] = useState<string | null>(null);
   const parseMutation = useParsePromise();
 
   const handleParse = () => {
     if (!newPromiseText.trim() || parseMutation.isPending) return;
+    setParseError(null);
     parseMutation.mutate(
       { data: { text: newPromiseText } },
       {
-        onSuccess: (res) => setParsedPromise(res)
+        onSuccess: (res) => setParsedPromise(res),
+        onError: (err) => setParseError(getAiErrorMessage(err)),
       }
     );
   };
@@ -424,6 +447,20 @@ export default function PoliticianProfile() {
                     </div>
                   </div>
                 )}
+                {chatError && !chatMutation.isPending && (
+                  <div className="flex justify-start">
+                    <div className="max-w-[90%] rounded-2xl rounded-tl-sm bg-destructive/10 border border-destructive/30 px-4 py-3 space-y-2">
+                      <div className="flex items-start gap-2 text-sm text-destructive">
+                        <AlertCircle className="w-4 h-4 mt-0.5 shrink-0" />
+                        <p className="leading-relaxed">{chatError}</p>
+                      </div>
+                      <Button variant="outline" size="sm" onClick={handleRetryChat} className="h-8 gap-1.5">
+                        <RefreshCw className="w-3.5 h-3.5" />
+                        Tentar novamente
+                      </Button>
+                    </div>
+                  </div>
+                )}
               </CardContent>
               <div className="p-4 border-t border-border/60">
                 <form onSubmit={handleSendChat} className="flex gap-2">
@@ -459,6 +496,19 @@ export default function PoliticianProfile() {
                 <Button className="w-full" onClick={handleParse} disabled={parseMutation.isPending || !newPromiseText.trim()}>
                   {parseMutation.isPending ? "Analisando..." : "Analisar com IA"}
                 </Button>
+
+                {parseError && !parseMutation.isPending && (
+                  <div className="p-4 rounded-xl bg-destructive/10 border border-destructive/30 space-y-3 animate-fade-in">
+                    <div className="flex items-start gap-2 text-sm text-destructive">
+                      <AlertCircle className="w-4 h-4 mt-0.5 shrink-0" />
+                      <p className="leading-relaxed">{parseError}</p>
+                    </div>
+                    <Button variant="outline" size="sm" onClick={handleParse} className="w-full gap-1.5">
+                      <RefreshCw className="w-3.5 h-3.5" />
+                      Tentar novamente
+                    </Button>
+                  </div>
+                )}
 
                 {parsedPromise && (
                   <div className="p-4 bg-muted/30 rounded-xl space-y-3 mt-4 border border-border animate-fade-in">

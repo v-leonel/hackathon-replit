@@ -5,9 +5,10 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Skeleton } from "@/components/ui/skeleton";
 import { useGetPromise, getGetPromiseQueryKey, useEvaluatePromise } from "@workspace/api-client-react";
-import { ArrowLeft, BrainCircuit, ExternalLink, Calendar, CheckCircle2, CircleDashed, AlertTriangle, Scale, Clock } from "lucide-react";
+import { ArrowLeft, BrainCircuit, ExternalLink, Calendar, CheckCircle2, CircleDashed, AlertTriangle, Scale, Clock, AlertCircle, RefreshCw } from "lucide-react";
 import { useState } from "react";
 import { EvaluateResponse } from "@workspace/api-client-react";
+import { getAiErrorMessage } from "@/lib/ai-error";
 
 const STATUS_MAP: Record<string, { label: string, color: string, icon: any }> = {
   concluida: { label: "Concluída", color: "bg-green-50 text-green-700 border-green-200", icon: CheckCircle2 },
@@ -32,9 +33,11 @@ export default function PromiseDetail() {
   
   const evalMutation = useEvaluatePromise();
   const [evalResult, setEvalResult] = useState<EvaluateResponse | null>(null);
+  const [evalError, setEvalError] = useState<string | null>(null);
 
   const handleEvaluate = () => {
     if (!promise || evalMutation.isPending) return;
+    setEvalError(null);
     evalMutation.mutate(
       { 
         data: { 
@@ -42,7 +45,10 @@ export default function PromiseDetail() {
           evidence: promise.evidence.map(e => ({ title: e.title, description: e.description })) 
         } 
       },
-      { onSuccess: (res) => setEvalResult(res) }
+      {
+        onSuccess: (res) => setEvalResult(res),
+        onError: (err) => setEvalError(getAiErrorMessage(err)),
+      }
     );
   };
 
@@ -126,6 +132,23 @@ export default function PromiseDetail() {
                   {evalMutation.isPending ? "Analisando..." : "Reavaliar com IA"}
                 </Button>
               </div>
+
+              {evalError && !evalMutation.isPending && (
+                <Card className="bg-destructive/10 border-destructive/30 mt-4 animate-slide-up">
+                  <CardContent className="p-6 space-y-3">
+                    <div className="flex items-start gap-2 text-destructive">
+                      <AlertCircle className="w-5 h-5 mt-0.5 shrink-0" />
+                      <p className="text-sm leading-relaxed">{evalError}</p>
+                    </div>
+                    <div className="flex justify-end">
+                      <Button variant="outline" size="sm" onClick={handleEvaluate} className="gap-1.5">
+                        <RefreshCw className="w-3.5 h-3.5" />
+                        Tentar novamente
+                      </Button>
+                    </div>
+                  </CardContent>
+                </Card>
+              )}
 
               {evalResult && (
                 <Card className="bg-card border-primary mt-4 animate-slide-up">
