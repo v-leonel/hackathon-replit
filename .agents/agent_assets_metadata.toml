@@ -1,0 +1,26 @@
+uploads = []
+outputs = []
+
+[[generated]]
+id = "bjS9sV3dTKKKHSz8tnwso"
+uri = "file://artifacts/promessa-tracker/public/politicians/ana-ribeiro.png"
+type = "image"
+title = "generated_image"
+
+[[generated]]
+id = "U9s1l79SyOxbNUoSsfIvO"
+uri = "file://artifacts/promessa-tracker/public/politicians/carlos-mendes.png"
+type = "image"
+title = "generated_image"
+
+[[generated]]
+id = "Dj0q9S-BsHGl2-F9rT7Te"
+uri = "file://artifacts/promessa-tracker/public/politicians/juliana-castro.png"
+type = "image"
+title = "generated_image"
+
+[[generated]]
+id = "Xe1WAh_GIUvq7ocrg1aZ3"
+uri = "file://artifacts/promessa-tracker/public/politicians/roberto-almeida.png"
+type = "image"
+title = "generated_image"
